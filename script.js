@@ -180,9 +180,9 @@
       tags: ['Python', 'Computer Vision', 'Frontend UI', 'Interactive SVG'],
       images: [
         {
-          src: 'assets/project-face-attendance.jpg',
-          label: 'Hệ thống điểm danh Lab',
-          caption: 'Hệ thống điểm danh nhận diện khuôn mặt đang vận hành tại AI Smart Things Club'
+          src: 'assets/exp-fullstack-lab.jpg',
+          label: 'AI Smart Things Lab',
+          caption: 'Vai trò Full-stack & Frontend Developer tại AI Smart Things Club (ĐH Lạc Hồng)'
         }
       ]
     },
