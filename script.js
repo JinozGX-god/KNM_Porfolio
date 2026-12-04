@@ -438,74 +438,10 @@
     });
   }
 
-  /* CV Download with Graceful Summary Modal Fallback */
-  const downloadCvBtn = document.getElementById('downloadCvBtn');
-  const cvModal = document.getElementById('cvModal');
-  const cvCloseBtn = document.getElementById('cvCloseBtn');
-  const cvPrintBtn = document.getElementById('cvPrintBtn');
-  const cvGoContactBtn = document.getElementById('cvGoContactBtn');
-
-  const closeCvModal = () => {
-    if (!cvModal || cvModal.hidden) return;
-    cvModal.hidden = true;
-    document.body.style.overflow = '';
-  };
-
-  if (downloadCvBtn && cvModal) {
-    downloadCvBtn.addEventListener('click', async (event) => {
-      const href = downloadCvBtn.getAttribute('href');
-      const resolvedHref = resolveAsset(href);
-
-      if (window.location.protocol === 'file:') {
-        event.preventDefault();
-        cvModal.hidden = false;
-        document.body.style.overflow = 'hidden';
-        cvCloseBtn.focus();
-        return;
-      }
-
-      try {
-        const res = await fetch(resolvedHref, { method: 'HEAD' });
-        if (!res.ok) {
-          event.preventDefault();
-          cvModal.hidden = false;
-          document.body.style.overflow = 'hidden';
-          cvCloseBtn.focus();
-        } else if (ASSET_BASE_URL) {
-          downloadCvBtn.setAttribute('href', resolvedHref);
-        }
-      } catch {
-        event.preventDefault();
-        cvModal.hidden = false;
-        document.body.style.overflow = 'hidden';
-        cvCloseBtn.focus();
-      }
-    });
-  }
-
-  if (cvCloseBtn && cvModal) {
-    cvCloseBtn.addEventListener('click', closeCvModal);
-    cvModal.addEventListener('click', (event) => {
-      if (event.target === cvModal) closeCvModal();
-    });
-  }
-
-  if (cvPrintBtn) {
-    cvPrintBtn.addEventListener('click', () => {
-      closeCvModal();
-      window.print();
-    });
-  }
-
-  if (cvGoContactBtn) {
-    cvGoContactBtn.addEventListener('click', closeCvModal);
-  }
-
   /* Global Keyboard Shortcuts */
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       closeCaseModal();
-      closeCvModal();
       if (primaryNav && primaryNav.classList.contains('is-open')) {
         primaryNav.classList.remove('is-open');
         navToggle?.setAttribute('aria-expanded', 'false');
