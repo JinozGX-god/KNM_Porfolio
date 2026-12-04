@@ -508,8 +508,8 @@
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
 
-  /* Direct In-Page Email Submission (Web3Forms optional + FormSubmit FormData fallback) */
-  const WEB3FORMS_ACCESS_KEY = '';
+  /* Direct In-Page Email Submission via Web3Forms (FormData simple POST, zero OPTIONS preflight) */
+  const WEB3FORMS_ACCESS_KEY = '1f2d988c-b9c7-44da-8787-ba7d490b8930';
   const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/nguyenminanhhh5178@gmail.com';
 
   const quickContactForm = document.getElementById('quickContactForm');
@@ -541,22 +541,19 @@
       try {
         let response;
         if (WEB3FORMS_ACCESS_KEY) {
+          const w3Data = new FormData();
+          w3Data.append('access_key', WEB3FORMS_ACCESS_KEY);
+          w3Data.append('name', name);
+          w3Data.append('email', email);
+          w3Data.append('message', message);
+          w3Data.append('subject', `[Portfolio Jinoz] Tin nhắn mới từ ${name}`);
+          w3Data.append('from_name', 'Portfolio Nguyễn Minh Anh (Jinoz)');
+
           response = await fetch('https://api.web3forms.com/submit', {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Accept: 'application/json'
-            },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_ACCESS_KEY,
-              name,
-              email,
-              message,
-              subject: `[Portfolio Jinoz] Tin nhắn mới từ ${name}`
-            })
+            body: w3Data
           });
         } else {
-          // Use FormData (CORS simple request, no OPTIONS preflight inside sandboxed iframes)
           const formData = new FormData();
           formData.append('name', name);
           formData.append('email', email);
