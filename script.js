@@ -1,0 +1,538 @@
+(() => {
+  'use strict';
+
+  /**
+   * Optional base URL for assets when embedded in Google Sites iframe.
+   * Leave empty ('') for local / GitHub Pages / Vercel relative paths.
+   */
+  const ASSET_BASE_URL = window.PORTFOLIO_ASSET_BASE || '';
+
+  const resolveAsset = (relativePath) => {
+    if (!ASSET_BASE_URL) return relativePath;
+    const cleanBase = ASSET_BASE_URL.replace(/\/+$/, '');
+    const cleanPath = relativePath.replace(/^\/+/, '');
+    return `${cleanBase}/${cleanPath}`;
+  };
+
+  if (ASSET_BASE_URL) {
+    document.querySelectorAll('img[src^="assets/"]').forEach((img) => {
+      img.src = resolveAsset(img.getAttribute('src'));
+    });
+  }
+
+  /* Featured Case Study & Lightbox Data */
+  const CASE_STUDIES = {
+    sukiso: {
+      meta: '01 / AI & EDTECH • LEAD FULL-STACK & AI PIPELINE DEVELOPER',
+      title: 'SỬ KÝ SỐ (history-visual-edu)',
+      summary:
+        'Nền tảng AI local-first chuẩn hóa kho thực thể lịch sử Việt Nam và tự động biên dịch timeline phân cảnh, visual tokens, AI voice thành video giáo dục lịch sử nhất quán.',
+      highlights: [
+        'Vai trò: Lead Full-stack & AI Pipeline Developer.',
+        'Đề bài: Giải quyết tình trạng AI tạo ảnh lịch sử Việt Nam bị sai lệch trang phục, bối cảnh và mất đồng nhất giữa các cảnh.',
+        'Quy trình & Giải pháp: Chuẩn hóa thực thể vào SQLite, xây dựng FastAPI + Next.js biên dịch timeline, visual tokens và phối hợp ComfyUI + Flux / LoRA.',
+        'Kết quả: Hoàn thiện studio quản lý 48 thực thể chuẩn hóa (Trần Quốc Tuấn, Bến Bình Than, Quang Trung...), xuất JSON Script và render hàng loạt.'
+      ],
+      tags: ['FastAPI', 'Next.js', 'SQLite', 'ComfyUI', 'Flux / LoRA'],
+      images: [
+        {
+          src: 'assets/project-sukiso.jpg',
+          label: 'Giao diện Sử Ký Số',
+          caption: 'Kho thực thể lịch sử chuẩn hóa & trình biên dịch timeline phân cảnh Sử Ký Số'
+        }
+      ]
+    },
+    eduviz: {
+      meta: '02 / EDTECH & WEB • FRONTEND & SIMULATION DEVELOPER',
+      title: 'EDUVIZ AI — FRONTEND & MÔ PHỎNG BÀI HỌC',
+      summary:
+        'Phát triển giao diện Frontend nền tảng Trợ lý giảng dạy cho giáo viên và xây dựng hệ thống mô phỏng thí nghiệm tương tác kéo-thả cho học sinh ngay trên trình duyệt.',
+      highlights: [
+        'Vai trò: Frontend Developer & Interactive Simulation Builder tại AI Smart Things Club.',
+        'Đề bài: Giảm áp lực soạn bài giảng trực quan cho giáo viên và giúp học sinh thực hành thí nghiệm tương tác.',
+        'Quy trình & Giải pháp: Xây dựng giao diện web Trợ lý giảng dạy và mô phỏng Interactive SVG/HTML (Bài 3: Ô nhiễm & Làm sạch nước với 3 trạm Lọc nước, Khử trùng, Đun sôi 100°C) kết nối Firebase.',
+        'Kết quả: Sản phẩm được lựa chọn trưng bày và demo trực tiếp tại Lễ khai giảng Trường THCS Hùng Vương (05/09/2026).'
+      ],
+      tags: ['HTML/CSS/JS', 'Interactive SVG', 'Frontend UI', 'Firebase'],
+      images: [
+        {
+          src: 'assets/project-eduviz-fe.jpg',
+          label: '01. Giao diện Frontend',
+          caption: 'Landing page & giao diện Trợ lý giảng dạy EduViz AI dành cho giáo viên'
+        },
+        {
+          src: 'assets/project-eduviz-sim.jpg',
+          label: '02. Mô phỏng thí nghiệm',
+          caption: 'Bài 3: Ô nhiễm & Làm sạch nước — hệ thống 3 trạm thí nghiệm tương tác kéo-thả'
+        }
+      ]
+    },
+    'smart-light': {
+      meta: '03 / AI & IOT • GIẢI BA AI DISCOVERY HACKATHON 2026',
+      title: 'HỆ THỐNG CHIẾU SÁNG THÍCH NGHI TRÊN ĐƯỜNG',
+      summary:
+        'Mô hình IoT tự động điều chỉnh cường độ chiếu sáng đường phố thích nghi theo lưu lượng phương tiện và ánh sáng môi trường nhằm tiết kiệm năng lượng.',
+      highlights: [
+        'Vai trò: IoT Hardware & Adaptive Control Developer.',
+        'Đề bài: Giảm lãng phí điện năng khi hệ thống đèn đường bật tối đa công suất suốt đêm ngay cả lúc vắng xe.',
+        'Quy trình & Giải pháp: Thiết kế mạch ESP32 tích hợp cảm biến ánh sáng và cảm biến chuyển động; lập trình Embedded C/C++ điều tiết độ sáng thích nghi.',
+        'Kết quả: Mô hình hoạt động thời gian thực ổn định và đạt Giải Ba cuộc thi AI Discovery Hackathon 2026 tại ĐH Lạc Hồng.'
+      ],
+      tags: ['IoT', 'ESP32', 'Cảm biến thích nghi', 'Embedded C/C++'],
+      images: [
+        {
+          src: 'assets/project-smart-light.png',
+          label: '01. Mô hình mạch ESP32',
+          caption: 'Mô hình thử nghiệm phần cứng ESP32 và cảm biến hệ thống chiếu sáng thích nghi'
+        },
+        {
+          src: 'assets/award-hackathon-2026.jpg',
+          label: '02. Giải Ba Hackathon 2026',
+          caption: 'Bảng giải thưởng Giải Ba — AI Discovery Hackathon 2026 tại ĐH Lạc Hồng'
+        }
+      ]
+    },
+    'face-attendance': {
+      meta: '04 / COMPUTER VISION • LAB OPERATIONS',
+      title: 'HỆ THỐNG ĐIỂM DANH KHUÔN MẶT — AI SMART THINGS',
+      summary:
+        'Ứng dụng nhận diện khuôn mặt thời gian thực qua camera cho CLB AI Smart Things (ĐH Lạc Hồng), tự động ghi nhận giờ check-in/out sáng–chiều và xuất dữ liệu.',
+      highlights: [
+        'Vai trò: Computer Vision & Desktop App Developer.',
+        'Đề bài: Thay thế việc điểm danh thủ công tại phòng Lab bằng hệ thống nhận diện tự động nhanh và chính xác.',
+        'Quy trình & Giải pháp: Phát triển pipeline nhận diện khuôn mặt thời gian thực bằng Python; thiết kế Control Table thêm/xóa thành viên và tách log ca sáng–chiều.',
+        'Kết quả: Đưa vào vận hành hằng ngày tại CLB AI Smart Things (ĐH Lạc Hồng) với tính năng xuất dữ liệu tức thì.'
+      ],
+      tags: ['Python', 'Computer Vision', 'Face Recognition', 'Data Export'],
+      images: [
+        {
+          src: 'assets/project-face-attendance.jpg',
+          label: 'Ứng dụng điểm danh',
+          caption: 'Giao diện camera nhận diện thời gian thực và Control Table của AI Smart Things Club'
+        }
+      ]
+    },
+    nexushr: {
+      meta: '05 / DASHBOARD & DATA • HRM & PAYROLL SUITE',
+      title: 'NEXUSHR — QUẢN LÝ NHÂN SỰ & TÍNH TIỀN LƯƠNG',
+      summary:
+        'Nền tảng HRM & Payroll Suite theo dõi biến động nhân sự thời gian thực, tự động tính quỹ lương thực lĩnh (Gross/Net, BHXH & thuế TNCN) và trực quan hóa dữ liệu.',
+      highlights: [
+        'Vai trò: Frontend Dashboard & Payroll Logic Developer.',
+        'Đề bài: Tự động hóa theo dõi ngày công, biến động nhân sự và tính quỹ lương minh bạch thay cho bảng tính rời rạc.',
+        'Quy trình & Giải pháp: Xây dựng giao diện điều hành đồng bộ theo kỳ lương, tự động khấu trừ BHXH (10,5%) & thuế TNCN, vẽ biểu đồ 6 tháng và cơ cấu phòng ban.',
+        'Kết quả: Hoàn thiện hệ thống theo dõi chuyên cần (95,1%), KPI trung bình (90/100) và báo cáo quỹ lương trực quan.'
+      ],
+      tags: ['Web Dashboard', 'Data Visualization', 'Payroll Logic', 'AI KPI'],
+      images: [
+        {
+          src: 'assets/project-nexushr.jpg',
+          label: 'Dashboard NexusHR',
+          caption: 'Trung tâm Điều hành Nhân sự & Quỹ lương với biểu đồ trực quan và AI KPI'
+        }
+      ]
+    }
+  };
+
+  const EXTRA_LIGHTBOX_ITEMS = {
+    'hackathon-award': {
+      meta: 'ACHIEVEMENT • ĐẠI HỌC LẠC HỒNG 2026',
+      title: 'GIẢI BA — AI DISCOVERY HACKATHON 2026',
+      summary:
+        'Dự án Hệ thống chiếu sáng thích nghi trên đường ứng dụng ESP32 và cảm biến thông minh để tự động điều tiết công suất đèn đường theo mật độ phương tiện và ánh sáng tự nhiên.',
+      highlights: [
+        'Phát triển nguyên mẫu phần cứng và logic điều khiển thích nghi trong khuôn khổ Hackathon.',
+        'Đạt Giải Ba chung cuộc tại AI Discovery Hackathon 2026 tổ chức ở Trường Đại học Lạc Hồng.'
+      ],
+      tags: ['AI Discovery Hackathon 2026', 'IoT', 'ESP32', 'Smart Lighting'],
+      images: [
+        {
+          src: 'assets/award-hackathon-2026.jpg',
+          label: 'Ảnh giải thưởng',
+          caption: 'Khoảnh khắc đạt Giải Ba cuộc thi AI Discovery Hackathon 2026'
+        },
+        {
+          src: 'assets/project-smart-light.png',
+          label: 'Mô hình mạch IoT',
+          caption: 'Nguyên mẫu mạch ESP32 của dự án Hệ thống chiếu sáng thích nghi'
+        }
+      ]
+    },
+    'exp-lab': {
+      meta: 'EXPERIENCE • AI SMART THINGS CLUB (AI LAB)',
+      title: 'FULL-STACK DEVELOPER — AI SMART THINGS CLUB',
+      summary:
+        'Xây dựng và đưa vào vận hành hệ thống điểm danh nhận diện khuôn mặt cho CLB; tham gia phát triển Frontend và hệ thống mô phỏng tương tác cho dự án EduViz AI.',
+      highlights: [
+        'Vận hành thực tế hệ thống điểm danh bằng Computer Vision cho thành viên CLB tại Lab.',
+        'Phát triển giao diện Frontend và các bài thí nghiệm tương tác cho nền tảng giáo dục EduViz AI.'
+      ],
+      tags: ['Python', 'Computer Vision', 'Frontend UI', 'Interactive SVG'],
+      images: [
+        {
+          src: 'assets/project-face-attendance.jpg',
+          label: 'Hệ thống điểm danh Lab',
+          caption: 'Hệ thống điểm danh nhận diện khuôn mặt đang vận hành tại AI Smart Things Club'
+        }
+      ]
+    },
+    'exp-hungvuong': {
+      meta: 'COMMUNITY • LỄ KHAI GIẢNG THCS HÙNG VƯƠNG (05/09/2026)',
+      title: 'TRƯNG BÀY KHOA HỌC CÔNG NGHỆ & CHUYỂN ĐỔI SỐ',
+      summary:
+        'Đại diện sinh viên ĐH Lạc Hồng tham gia trưng bày, giới thiệu trực tiếp các sản phẩm khoa học công nghệ, đổi mới sáng tạo và chuyển đổi số (EduViz AI, robot và giải pháp công nghệ giáo dục) tại Trường THCS Hùng Vương (Trảng Bom, Đồng Nai).',
+      highlights: [
+        'Trực tiếp trình diễn nền tảng EduViz AI và các giải pháp chuyển đổi số giáo dục tới giáo viên và học sinh.',
+        'Lan tỏa tinh thần sáng tạo công nghệ từ giảng đường Đại học Lạc Hồng tới cộng đồng địa phương.'
+      ],
+      tags: ['EduViz AI', 'Chuyển đổi số', 'ĐH Lạc Hồng', 'THCS Hùng Vương'],
+      images: [
+        {
+          src: 'assets/event-thcs-hungvuong.jpg',
+          label: 'Sự kiện THCS Hùng Vương',
+          caption: 'Đoàn sinh viên ĐH Lạc Hồng tại gian trưng bày KHCN ngày 05/09/2026'
+        }
+      ]
+    }
+  };
+
+  /* Mobile Nav Toggle */
+  const navToggle = document.getElementById('navToggle');
+  const primaryNav = document.getElementById('primaryNav');
+  const navLinks = document.querySelectorAll('.nav-link[data-nav-section]');
+
+  const setActiveNav = (sectionId) => {
+    navLinks.forEach((link) => {
+      const isActive = link.dataset.navSection === sectionId;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  if (navToggle && primaryNav) {
+    const closeNav = () => {
+      primaryNav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = primaryNav.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        setActiveNav(link.dataset.navSection);
+        closeNav();
+      });
+    });
+  }
+
+  /* Active Section Tracking while Scrolling */
+  const pageSections = document.querySelectorAll('section[data-page]');
+  if ('IntersectionObserver' in window && pageSections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav(entry.target.dataset.page);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
+    );
+    pageSections.forEach((sec) => observer.observe(sec));
+  }
+
+  /* Project Category Filter */
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const caseCards = document.querySelectorAll('.project-card');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.filter;
+
+      filterButtons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+
+      caseCards.forEach((card) => {
+        const matches = category === 'all' || card.dataset.category === category;
+        card.hidden = !matches;
+      });
+    });
+  });
+
+  /* Inline Dual-Image Tab Switcher on Case Study Cards */
+  const cardActiveIndex = {};
+
+  document.querySelectorAll('[data-switch-card]').forEach((tabBtn) => {
+    tabBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const cardId = tabBtn.dataset.switchCard;
+      const imgIdx = Number(tabBtn.dataset.imgIndex) || 0;
+      const study = CASE_STUDIES[cardId];
+      if (!study || !study.images[imgIdx]) return;
+
+      cardActiveIndex[cardId] = imgIdx;
+
+      const card = document.querySelector(`.project-card[data-project-id="${cardId}"]`);
+      if (!card) return;
+
+      card.querySelectorAll('[data-switch-card]').forEach((sibling) => {
+        const selected = sibling === tabBtn;
+        sibling.classList.toggle('is-active', selected);
+        sibling.setAttribute('aria-selected', String(selected));
+      });
+
+      const cardImg = card.querySelector('.card-active-img');
+      if (cardImg) {
+        cardImg.src = resolveAsset(study.images[imgIdx].src);
+        cardImg.alt = `${study.title} — ${study.images[imgIdx].label}`;
+      }
+    });
+  });
+
+  /* Lightbox / Case Study Modal */
+  const caseModal = document.getElementById('caseModal');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSummary = document.getElementById('modalSummary');
+  const modalHighlights = document.getElementById('modalHighlights');
+  const modalTags = document.getElementById('modalTags');
+  const modalTabs = document.getElementById('modalTabs');
+  const modalImage = document.getElementById('modalImage');
+  const modalCaption = document.getElementById('modalCaption');
+  const modalArrows = document.getElementById('modalArrows');
+  const modalPrevBtn = document.getElementById('modalPrevBtn');
+  const modalNextBtn = document.getElementById('modalNextBtn');
+
+  let activeItem = null;
+  let activeImgIdx = 0;
+  let lastFocusedTrigger = null;
+
+  const renderModalImage = () => {
+    if (!activeItem || !activeItem.images.length) return;
+    const imgObj = activeItem.images[activeImgIdx];
+    modalImage.src = resolveAsset(imgObj.src);
+    modalImage.alt = `${activeItem.title} — ${imgObj.label}`;
+    modalCaption.textContent = imgObj.caption;
+
+    modalTabs.querySelectorAll('.dual-tab').forEach((btn, idx) => {
+      const selected = idx === activeImgIdx;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-selected', String(selected));
+    });
+  };
+
+  const openCaseModal = (item, startIndex = 0, triggerEl = null) => {
+    if (!item || !caseModal) return;
+    activeItem = item;
+    activeImgIdx = startIndex;
+    lastFocusedTrigger = triggerEl || document.activeElement;
+
+    modalMeta.textContent = item.meta;
+    modalTitle.textContent = item.title;
+    modalSummary.textContent = item.summary;
+
+    modalHighlights.innerHTML = '';
+    item.highlights.forEach((point) => {
+      const li = document.createElement('li');
+      li.textContent = point;
+      modalHighlights.appendChild(li);
+    });
+
+    modalTags.innerHTML = '';
+    item.tags.forEach((tag) => {
+      const span = document.createElement('span');
+      span.className = 'mono-tag';
+      span.textContent = tag;
+      modalTags.appendChild(span);
+    });
+
+    modalTabs.innerHTML = '';
+    const hasMultiple = item.images.length > 1;
+    modalTabs.hidden = !hasMultiple;
+    modalArrows.hidden = !hasMultiple;
+
+    if (hasMultiple) {
+      item.images.forEach((imgObj, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'dual-tab';
+        btn.textContent = imgObj.label;
+        btn.addEventListener('click', () => {
+          activeImgIdx = idx;
+          renderModalImage();
+        });
+        modalTabs.appendChild(btn);
+      });
+    }
+
+    renderModalImage();
+    caseModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalCloseBtn.focus();
+  };
+
+  const closeCaseModal = () => {
+    if (!caseModal || caseModal.hidden) return;
+    caseModal.hidden = true;
+    document.body.style.overflow = '';
+    activeItem = null;
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+    }
+  };
+
+  document.querySelectorAll('[data-open-project]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const id = trigger.dataset.openProject;
+      const startIdx = cardActiveIndex[id] || 0;
+      openCaseModal(CASE_STUDIES[id], startIdx, trigger);
+    });
+  });
+
+  document.querySelectorAll('[data-lightbox-id]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const id = trigger.dataset.lightboxId;
+      openCaseModal(EXTRA_LIGHTBOX_ITEMS[id], 0, trigger);
+    });
+  });
+
+  if (modalPrevBtn && modalNextBtn) {
+    modalPrevBtn.addEventListener('click', () => {
+      if (!activeItem) return;
+      activeImgIdx = (activeImgIdx - 1 + activeItem.images.length) % activeItem.images.length;
+      renderModalImage();
+    });
+
+    modalNextBtn.addEventListener('click', () => {
+      if (!activeItem) return;
+      activeImgIdx = (activeImgIdx + 1) % activeItem.images.length;
+      renderModalImage();
+    });
+  }
+
+  if (modalCloseBtn && caseModal) {
+    modalCloseBtn.addEventListener('click', closeCaseModal);
+    caseModal.addEventListener('click', (event) => {
+      if (event.target === caseModal) closeCaseModal();
+    });
+  }
+
+  /* CV Download with Graceful Summary Modal Fallback */
+  const downloadCvBtn = document.getElementById('downloadCvBtn');
+  const cvModal = document.getElementById('cvModal');
+  const cvCloseBtn = document.getElementById('cvCloseBtn');
+  const cvPrintBtn = document.getElementById('cvPrintBtn');
+  const cvGoContactBtn = document.getElementById('cvGoContactBtn');
+
+  const closeCvModal = () => {
+    if (!cvModal || cvModal.hidden) return;
+    cvModal.hidden = true;
+    document.body.style.overflow = '';
+  };
+
+  if (downloadCvBtn && cvModal) {
+    downloadCvBtn.addEventListener('click', async (event) => {
+      const href = downloadCvBtn.getAttribute('href');
+      const resolvedHref = resolveAsset(href);
+
+      if (window.location.protocol === 'file:') {
+        event.preventDefault();
+        cvModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        cvCloseBtn.focus();
+        return;
+      }
+
+      try {
+        const res = await fetch(resolvedHref, { method: 'HEAD' });
+        if (!res.ok) {
+          event.preventDefault();
+          cvModal.hidden = false;
+          document.body.style.overflow = 'hidden';
+          cvCloseBtn.focus();
+        } else if (ASSET_BASE_URL) {
+          downloadCvBtn.setAttribute('href', resolvedHref);
+        }
+      } catch {
+        event.preventDefault();
+        cvModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        cvCloseBtn.focus();
+      }
+    });
+  }
+
+  if (cvCloseBtn && cvModal) {
+    cvCloseBtn.addEventListener('click', closeCvModal);
+    cvModal.addEventListener('click', (event) => {
+      if (event.target === cvModal) closeCvModal();
+    });
+  }
+
+  if (cvPrintBtn) {
+    cvPrintBtn.addEventListener('click', () => {
+      closeCvModal();
+      window.print();
+    });
+  }
+
+  if (cvGoContactBtn) {
+    cvGoContactBtn.addEventListener('click', closeCvModal);
+  }
+
+  /* Global Keyboard Shortcuts */
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeCaseModal();
+      closeCvModal();
+      if (primaryNav && primaryNav.classList.contains('is-open')) {
+        primaryNav.classList.remove('is-open');
+        navToggle?.setAttribute('aria-expanded', 'false');
+      }
+    } else if (activeItem && activeItem.images.length > 1) {
+      if (event.key === 'ArrowLeft') {
+        activeImgIdx = (activeImgIdx - 1 + activeItem.images.length) % activeItem.images.length;
+        renderModalImage();
+      } else if (event.key === 'ArrowRight') {
+        activeImgIdx = (activeImgIdx + 1) % activeItem.images.length;
+        renderModalImage();
+      }
+    }
+  });
+
+  /* Copy Email & Phone Helpers */
+  const bindCopyButton = (btn, textToCopy, defaultLabel) => {
+    if (!btn) return;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        btn.textContent = 'Đã sao chép ✓';
+        setTimeout(() => {
+          btn.textContent = defaultLabel;
+        }, 2000);
+      } catch {
+        btn.textContent = textToCopy;
+      }
+    });
+  };
+
+  const contactEmailLink = document.getElementById('contactEmailLink');
+  bindCopyButton(
+    document.getElementById('copyEmailBtn'),
+    contactEmailLink ? contactEmailLink.textContent.trim() : 'nguyenminanhhh5178@gmail.com',
+    'Sao chép email'
+  );
+  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+  bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép SĐT');
+})();

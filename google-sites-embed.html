@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Minh Anh (Jinoz) — Editorial Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio cá nhân của Nguyễn Minh Anh (Jinoz) — Sinh viên năm 2 ngành Trí tuệ nhân tạo tại ĐH Lạc Hồng, Full-stack & Frontend Developer tại AI Smart Things Club."
+  />
+
+  <!-- Google Fonts (Full Vietnamese Support) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  System.Text.RegularExpressions.MatchEvaluator
+</head>
+<body>
+  <!-- Reusable inline SVG dry-brush stroke symbols (Cobalt accent via currentColor) -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <symbol id="brush-hero" viewBox="0 0 800 320" preserveAspectRatio="none">
+        <path
+          d="M28,176 C110,122 250,92 415,86 C575,80 704,98 776,124 L758,158 C674,140 544,129 398,136 C252,143 132,171 42,216 Z"
+          fill="currentColor"
+          opacity="0.92"
+        />
+        <path
+          d="M64,234 C188,184 352,162 536,164 C652,166 728,179 768,196 L746,222 C670,206 552,197 412,202 C276,207 166,228 84,262 Z"
+          fill="currentColor"
+          opacity="0.72"
+        />
+        <path
+          d="M124,78 C242,46 410,36 592,48 C658,52 708,64 742,76 L724,94 C644,80 510,72 372,78 C258,83 184,96 138,110 Z"
+          fill="currentColor"
+          opacity="0.45"
+        />
+        <path
+          d="M14,196 L96,170 L82,184 L18,210 Z M690,144 L788,156 L772,172 L678,158 Z"
+          fill="currentColor"
+          opacity="0.55"
+        />
+      </symbol>
+
+      <symbol id="brush-frame" viewBox="0 0 600 220" preserveAspectRatio="none">
+        <path
+          d="M18,128 C118,86 270,66 442,68 C522,70 572,82 590,94 L574,124 C508,112 406,105 294,112 C182,118 86,142 28,168 Z"
+          fill="currentColor"
+          opacity="0.9"
+        />
+        <path
+          d="M52,182 C164,148 312,138 468,144 C528,146 566,154 584,164 L568,184 C496,174 392,170 282,176 C188,181 114,194 64,206 Z"
+          fill="currentColor"
+          opacity="0.58"
+        />
+        <path
+          d="M92,42 C214,22 368,20 514,34 L500,52 C382,42 238,44 106,62 Z"
+          fill="currentColor"
+          opacity="0.35"
+        />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- STICKY MINIMAL NAVIGATION (4 Pages) -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#about" class="brand-logo" aria-label="Trang chủ Jinoz">
+        JINOZ<span class="accent-dot">.</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Mở menu điều hướng"
+      >
+        <span class="nav-toggle-line"></span>
+        <span class="nav-toggle-line"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Điều hướng các trang">
+        <ul class="nav-list">
+          <li><a href="#about" class="nav-link is-active" data-nav-section="about">01. Giới thiệu</a></li>
+          <li><a href="#projects" class="nav-link" data-nav-section="projects">02. Dự án</a></li>
+          <li><a href="#experience" class="nav-link" data-nav-section="experience">03. Kinh nghiệm</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-section="contact">04. Liên hệ</a></li>
+        </ul>
+        <a
+          href="https://jinozgx-god.github.io/KNM_Porfolio/assets/cv-nguyen-minh-anh.pdf"
+          class="btn btn-outline btn-cv"
+          id="downloadCvBtn"
+          download="CV-Nguyen-Minh-Anh-Jinoz.pdf"
+        >
+          Tải CV
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         TRANG 1: TRANG BÌA & GIỚI THIỆU (ABOUT ME)
+         ========================================================= -->
+    <section class="section hero-section" id="about" data-page="about" aria-labelledby="hero-title">
+      <div class="container hero-container">
+        <div class="hero-meta-bar">
+          <span class="mono-label accent-label">TRANG 01 / 04 — TRANG BÌA &amp; GIỚI THIỆU</span>
+          <span class="mono-label">SINH VIÊN NĂM 2 NGÀNH AI • ĐH LẠC HỒNG</span>
+        </div>
+
+        <div class="hero-stage">
+          <svg class="brush-svg hero-brush" aria-hidden="true">
+            <use href="#brush-hero"></use>
+          </svg>
+
+          <h1 class="display-giant hero-wordmark" id="hero-title">PORTFOLIO</h1>
+
+          <div class="hero-portrait-wrap">
+            <img
+              src="https://jinozgx-god.github.io/KNM_Porfolio/assets/portrait-hero.png"
+              alt="Chân dung Nguyễn Minh Anh (Jinoz)"
+              class="hero-portrait"
+              decoding="async"
+            />
+          </div>
+
+          <div class="hero-intro-card">
+            <span class="mono-label accent-label">NGUYỄN MINH ANH (JINOZ)</span>
+            <h2 class="hero-role-title">AI &amp; Full-stack Developer</h2>
+            <p class="hero-lead">
+              Sinh viên năm 2 chuyên ngành Trí tuệ nhân tạo tại Trường Đại học Lạc Hồng và
+              Full-stack Developer tại AI Smart Things Club (AI Lab). Thế mạnh của tôi là
+              xây dựng sản phẩm AI local-first, giao diện web tương tác (2D Simulation / 3D Web)
+              và hệ thống IoT thực tiễn. Định hướng của tôi là đưa công nghệ từ phòng lab ra ứng
+              dụng thực tế trong giáo dục và doanh nghiệp.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Xem Dự Án Tiêu Biểu</a>
+              <a href="#contact" class="btn btn-outline">Liên Hệ Hợp Tác</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Khối Kỹ năng & Công cụ cốt lõi (5 kỹ năng cốt lõi thuộc Phần 1) -->
+        <div class="about-skills-band" aria-labelledby="core-skills-heading">
+          <div class="band-header">
+            <div>
+              <span class="mono-label accent-label">CORE CAPABILITIES</span>
+              <h2 class="display-lg" id="core-skills-heading">KỸ NĂNG &amp; CÔNG CỤ CỐT LÕI</h2>
+            </div>
+            <p class="band-note">
+              5 nhóm năng lực trọng tâm giúp triển khai sản phẩm hoàn chỉnh từ ý tưởng đến vận hành.
+            </p>
+          </div>
+
+          <div class="core-skills-grid">
+            <article class="core-skill-card">
+              <span class="skill-num" aria-hidden="true">01</span>
+              <span class="mono-label skill-kicker">AI &amp; COMPUTER VISION</span>
+              <h3 class="core-skill-title">AI Local-first &amp; Thị giác máy tính</h3>
+              <p class="core-skill-tools">Python • ComfyUI • Flux / LoRA • Gemini API • Face Recognition</p>
+            </article>
+
+            <article class="core-skill-card">
+              <span class="skill-num" aria-hidden="true">02</span>
+              <span class="mono-label skill-kicker">FRONTEND &amp; INTERACTION</span>
+              <h3 class="core-skill-title">Web Hiện Đại &amp; Mô phỏng Tương tác</h3>
+              <p class="core-skill-tools">HTML/CSS/JS • Next.js • TailwindCSS • Interactive SVG • 3D Web</p>
+            </article>
+
+            <article class="core-skill-card">
+              <span class="skill-num" aria-hidden="true">03</span>
+              <span class="mono-label skill-kicker">BACKEND &amp; DATA</span>
+              <h3 class="core-skill-title">API, Hệ thống &amp; Cơ sở dữ liệu</h3>
+              <p class="core-skill-tools">FastAPI • Node.js • SQLite • SQL Server • Supabase • Firebase</p>
+            </article>
+
+            <article class="core-skill-card">
+              <span class="skill-num" aria-hidden="true">04</span>
+              <span class="mono-label skill-kicker">IOT &amp; EMBEDDED</span>
+              <h3 class="core-skill-title">Vi điều khiển &amp; Cảm biến Thực tế</h3>
+              <p class="core-skill-tools">ESP32 • Cảm biến ánh sáng &amp; chuyển động • Embedded C/C++</p>
+            </article>
+
+            <article class="core-skill-card">
+              <span class="skill-num" aria-hidden="true">05</span>
+              <span class="mono-label skill-kicker">PRODUCT &amp; WORKFLOW</span>
+              <h3 class="core-skill-title">Thiết kế Hệ thống &amp; Triển khai</h3>
+              <p class="core-skill-tools">Figma • Design Systems • Git / GitHub • Docker</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TRANG 2: DỰ ÁN TIÊU BIỂU (FEATURED PROJECTS / CASE STUDIES)
+         ========================================================= -->
+    <section class="section section-alt projects-section" id="projects" data-page="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="projects-header">
+          <div>
+            <span class="mono-label accent-label">TRANG 02 / 04 — FEATURED CASE STUDIES (01 — 05)</span>
+            <h2 class="display-xl section-title" id="projects-title">DỰ ÁN TIÊU BIỂU</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Lọc dự án theo lĩnh vực">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
+              Tất cả (5)
+            </button>
+            <button type="button" class="filter-btn" data-filter="ai-iot" aria-pressed="false">
+              AI &amp; IoT
+            </button>
+            <button type="button" class="filter-btn" data-filter="edtech-web" aria-pressed="false">
+              EdTech &amp; Web
+            </button>
+            <button type="button" class="filter-btn" data-filter="dashboard" aria-pressed="false">
+              Dashboard
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid-clean" id="projectsGrid">
+          <!-- CASE STUDY 01 (FEATURED FULL-WIDTH) -->
+          <article class="project-card project-featured" data-category="ai-iot" data-project-id="sukiso">
+            <div class="project-visual">
+              <svg class="brush-svg project-brush" aria-hidden="true">
+                <use href="#brush-frame"></use>
+              </svg>
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="sukiso"
+                aria-label="Phóng to ảnh Case Study Sử Ký Số"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-sukiso.jpg"
+                  alt="Giao diện Sử Ký Số — kho thực thể lịch sử Việt Nam và timeline AI"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">01</span>
+                <span class="mono-label accent-label">AI &amp; EDTECH • LEAD DEVELOPER</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" class="project-title-btn" data-open-project="sukiso">
+                  SỬ KÝ SỐ <span class="project-slug">(history-visual-edu)</span>
+                </button>
+              </h3>
+
+              <ul class="case-points">
+                <li><strong>Mục tiêu:</strong> Khắc phục AI tạo ảnh lịch sử bị sai trang phục và mất đồng nhất nhân vật giữa các cảnh.</li>
+                <li><strong>Giải pháp:</strong> Chuẩn hóa thực thể vào SQLite, biên dịch timeline bằng FastAPI + Next.js kết hợp ComfyUI &amp; Flux/LoRA.</li>
+                <li><strong>Kết quả:</strong> Hoàn thiện studio với <strong>48 thực thể lịch sử chuẩn hóa</strong>, xuất JSON Script và render hàng loạt.</li>
+              </ul>
+
+              <div class="project-footer">
+                <span class="mono-tech">FastAPI • Next.js • SQLite • ComfyUI • Flux / LoRA</span>
+                <button type="button" class="inline-link-btn" data-open-project="sukiso">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 02: EDUVIZ AI (DUAL IMAGE) -->
+          <article class="project-card" data-category="edtech-web" data-project-id="eduviz">
+            <div class="project-visual">
+              <div class="dual-tabs" role="tablist" aria-label="Chuyển ảnh dự án EduViz AI">
+                <button
+                  type="button"
+                  class="dual-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-switch-card="eduviz"
+                  data-img-index="0"
+                >
+                  01. Giao diện Web
+                </button>
+                <button
+                  type="button"
+                  class="dual-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-switch-card="eduviz"
+                  data-img-index="1"
+                >
+                  02. Mô phỏng thí nghiệm
+                </button>
+              </div>
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="eduviz"
+                aria-label="Phóng to ảnh Case Study EduViz AI"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-eduviz-fe.jpg"
+                  alt="EduViz AI — Giao diện Frontend Trợ lý giảng dạy"
+                  class="card-active-img"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">02</span>
+                <span class="mono-label accent-label">EDTECH &amp; WEB • FRONTEND &amp; SIMULATION</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" class="project-title-btn" data-open-project="eduviz">
+                  EDUVIZ AI — FRONTEND &amp; MÔ PHỎNG BÀI HỌC
+                </button>
+              </h3>
+
+              <ul class="case-points">
+                <li><strong>Mục tiêu:</strong> Hỗ trợ giáo viên soạn bài trực quan và tạo thí nghiệm kéo-thả cho học sinh.</li>
+                <li><strong>Giải pháp:</strong> Dựng Frontend Trợ lý giảng dạy và module mô phỏng Interactive SVG/HTML 3 trạm làm sạch nước.</li>
+                <li><strong>Kết quả:</strong> Trưng bày &amp; demo thực tế tại <strong>Lễ khai giảng THCS Hùng Vương (05/09/2026)</strong>.</li>
+              </ul>
+
+              <div class="project-footer">
+                <span class="mono-tech">HTML/CSS/JS • Interactive SVG • Firebase</span>
+                <button type="button" class="inline-link-btn" data-open-project="eduviz">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 03: CHIẾU SÁNG THÍCH NGHI (DUAL IMAGE) -->
+          <article class="project-card" data-category="ai-iot" data-project-id="smart-light">
+            <div class="project-visual">
+              <div class="dual-tabs" role="tablist" aria-label="Chuyển ảnh dự án Chiếu sáng thích nghi">
+                <button
+                  type="button"
+                  class="dual-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-switch-card="smart-light"
+                  data-img-index="0"
+                >
+                  01. Mạch ESP32
+                </button>
+                <button
+                  type="button"
+                  class="dual-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-switch-card="smart-light"
+                  data-img-index="1"
+                >
+                  02. Giải Ba Hackathon
+                </button>
+              </div>
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="smart-light"
+                aria-label="Phóng to ảnh Case Study Hệ thống chiếu sáng thích nghi"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-smart-light.png"
+                  alt="Mô hình phần cứng ESP32 Hệ thống chiếu sáng thích nghi trên đường"
+                  class="card-active-img"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">03</span>
+                <span class="mono-label accent-label">IOT &amp; EMBEDDED • HARDWARE &amp; CONTROL</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" class="project-title-btn" data-open-project="smart-light">
+                  HỆ THỐNG CHIẾU SÁNG THÍCH NGHI TRÊN ĐƯỜNG
+                </button>
+              </h3>
+
+              <ul class="case-points">
+                <li><strong>Mục tiêu:</strong> Giảm lãng phí điện năng khi đèn đường bật tối đa suốt đêm lúc vắng xe.</li>
+                <li><strong>Giải pháp:</strong> Lắp mạch ESP32 + cảm biến ánh sáng &amp; chuyển động, lập trình C/C++ điều chỉnh công suất.</li>
+                <li><strong>Kết quả:</strong> Đạt <strong>Giải Ba AI Discovery Hackathon 2026</strong> tại ĐH Lạc Hồng.</li>
+              </ul>
+
+              <div class="project-footer">
+                <span class="mono-tech">IoT • ESP32 • Cảm biến thích nghi • C/C++</span>
+                <button type="button" class="inline-link-btn" data-open-project="smart-light">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 04: ĐIỂM DANH KHUÔN MẶT -->
+          <article class="project-card" data-category="ai-iot" data-project-id="face-attendance">
+            <div class="project-visual">
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="face-attendance"
+                aria-label="Phóng to ảnh Case Study Hệ thống điểm danh khuôn mặt"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-face-attendance.jpg"
+                  alt="Ứng dụng điểm danh nhận diện khuôn mặt AI Smart Things"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">04</span>
+                <span class="mono-label accent-label">COMPUTER VISION • CV DEVELOPER</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" class="project-title-btn" data-open-project="face-attendance">
+                  HỆ THỐNG ĐIỂM DANH KHUÔN MẶT — AI SMART THINGS
+                </button>
+              </h3>
+
+              <ul class="case-points">
+                <li><strong>Mục tiêu:</strong> Tự động hóa điểm danh thành viên CLB thay cho ghi chép thủ công tại phòng Lab.</li>
+                <li><strong>Giải pháp:</strong> Nhận diện khuôn mặt thời gian thực qua camera bằng Python, thêm/xóa trên Control Table.</li>
+                <li><strong>Kết quả:</strong> <strong>Vận hành thực tế hằng ngày</strong> ghi nhận ca sáng–chiều và xuất file dữ liệu tức thì.</li>
+              </ul>
+
+              <div class="project-footer">
+                <span class="mono-tech">Python • Computer Vision • Face Recognition</span>
+                <button type="button" class="inline-link-btn" data-open-project="face-attendance">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 05: NEXUSHR -->
+          <article class="project-card" data-category="dashboard" data-project-id="nexushr">
+            <div class="project-visual">
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="nexushr"
+                aria-label="Phóng to ảnh Case Study NexusHR"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-nexushr.jpg"
+                  alt="Dashboard NexusHR quản lý nhân sự và tính tiền lương"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">05</span>
+                <span class="mono-label accent-label">DASHBOARD &amp; DATA • FRONTEND &amp; PAYROLL LOGIC</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" class="project-title-btn" data-open-project="nexushr">
+                  NEXUSHR — QUẢN LÝ NHÂN SỰ &amp; TÍNH TIỀN LƯƠNG
+                </button>
+              </h3>
+
+              <ul class="case-points">
+                <li><strong>Mục tiêu:</strong> Số hóa theo dõi biến động nhân sự và tính quỹ lương thực lĩnh thay bảng tính rời rạc.</li>
+                <li><strong>Giải pháp:</strong> Dashboard đồng bộ kỳ lương, tự động tính Gross/Net, khấu trừ BHXH (10,5%) &amp; thuế TNCN.</li>
+                <li><strong>Kết quả:</strong> Trực quan hóa biểu đồ 6 tháng, cơ cấu phòng ban và theo dõi <strong>chuyên cần 95,1% • KPI 90/100</strong>.</li>
+              </ul>
+
+              <div class="project-footer">
+                <span class="mono-tech">Web Dashboard • Data Visualization • AI KPI</span>
+                <button type="button" class="inline-link-btn" data-open-project="nexushr">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TRANG 3: KINH NGHIỆM & THÀNH TỰU (EXPERIENCE & AWARDS)
+         ========================================================= -->
+    <section class="section exp-section" id="experience" data-page="experience" aria-labelledby="exp-title">
+      <div class="container">
+        <div class="section-header-row">
+          <span class="mono-label accent-label">TRANG 03 / 04 — TIMELINE &amp; RECOGNITION</span>
+          <h2 class="display-xl section-title" id="exp-title">KINH NGHIỆM &amp; THÀNH TỰU</h2>
+        </div>
+
+        <div class="exp-columns-3">
+          <article class="exp-col">
+            <button
+              type="button"
+              class="media-trigger exp-media"
+              data-lightbox-type="award"
+              data-lightbox-id="hackathon-award"
+              aria-label="Phóng to ảnh Giải Ba AI Discovery Hackathon 2026"
+            >
+              <svg class="brush-svg exp-brush" aria-hidden="true">
+                <use href="#brush-frame"></use>
+              </svg>
+              <div class="media-box ratio-16-10">
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/award-hackathon-2026.jpg"
+                  alt="Giải Ba AI Discovery Hackathon 2026 tại ĐH Lạc Hồng"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <div class="exp-content">
+              <span class="mono-badge">GIẢI THƯỞNG • 2026</span>
+              <h3 class="exp-heading">GIẢI BA — AI DISCOVERY HACKATHON 2026</h3>
+              <p class="exp-copy">
+                Đạt Giải Ba tại Trường Đại học Lạc Hồng với dự án <strong>Hệ thống chiếu sáng
+                thích nghi trên đường</strong> (ESP32 &amp; cảm biến tự động tiết kiệm năng lượng).
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-col">
+            <button
+              type="button"
+              class="media-trigger exp-media"
+              data-lightbox-type="experience"
+              data-lightbox-id="exp-lab"
+              aria-label="Phóng to ảnh hoạt động tại AI Smart Things Club"
+            >
+              <svg class="brush-svg exp-brush" aria-hidden="true">
+                <use href="#brush-frame"></use>
+              </svg>
+              <div class="media-box ratio-16-10">
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-face-attendance.jpg"
+                  alt="Hệ thống điểm danh nhận diện khuôn mặt tại AI Smart Things Club"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <div class="exp-content">
+              <span class="mono-badge mono-badge-outline">KINH NGHIỆM LAB • 2025 – NAY</span>
+              <h3 class="exp-heading">FULL-STACK DEVELOPER | AI SMART THINGS CLUB</h3>
+              <p class="exp-copy">
+                Xây dựng và đưa vào vận hành hệ thống điểm danh nhận diện khuôn mặt cho CLB;
+                tham gia phát triển Frontend và mô phỏng bài học tương tác cho dự án <strong>EduViz AI</strong>.
+              </p>
+            </div>
+          </article>
+
+          <article class="exp-col">
+            <button
+              type="button"
+              class="media-trigger exp-media"
+              data-lightbox-type="experience"
+              data-lightbox-id="exp-hungvuong"
+              aria-label="Phóng to ảnh trưng bày KHCN tại Trường THCS Hùng Vương"
+            >
+              <svg class="brush-svg exp-brush" aria-hidden="true">
+                <use href="#brush-frame"></use>
+              </svg>
+              <div class="media-box ratio-16-10">
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/event-thcs-hungvuong.jpg"
+                  alt="Trưng bày KHCN tại Lễ khai giảng Trường THCS Hùng Vương 05/09/2026"
+                  loading="lazy"
+                />
+              </div>
+            </button>
+            <div class="exp-content">
+              <span class="mono-badge mono-badge-outline">CỘNG ĐỒNG • 05/09/2026</span>
+              <h3 class="exp-heading">TRƯNG BÀY KHCN &amp; CHUYỂN ĐỔI SỐ — THCS HÙNG VƯƠNG</h3>
+              <p class="exp-copy">
+                Đại diện sinh viên ĐH Lạc Hồng giới thiệu trực tiếp các sản phẩm KHCN &amp; chuyển đổi số
+                (EduViz AI, robot và giải pháp công nghệ giáo dục) tại Lễ khai giảng năm học 2026–2027.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Học vấn: Sinh viên năm 2 (không phải cử nhân) -->
+        <article class="milestone-block edu-banner">
+          <div class="milestone-top">
+            <span class="mono-badge mono-badge-outline">HỌC VẤN HIỆN TẠI • 2025 – HIỆN TẠI</span>
+            <span class="mono-label">TRƯỜNG ĐẠI HỌC LẠC HỒNG • BIÊN HÒA, ĐỒNG NAI</span>
+          </div>
+          <h3 class="milestone-title">
+            SINH VIÊN NĂM 2 — CHUYÊN NGÀNH TRÍ TUỆ NHÂN TẠO (AI)
+          </h3>
+          <p class="milestone-body">
+            Đang theo học chuyên ngành Trí tuệ nhân tạo tại Trường Đại học Lạc Hồng, tập trung vào
+            nền tảng thuật toán, hệ quản trị cơ sở dữ liệu, mạng máy tính Cisco và thực hành phát triển
+            sản phẩm AI/Web thực tế tại phòng Lab.
+          </p>
+          <div class="tag-row">
+            <span class="mono-tag">CẤU TRÚC DỮ LIỆU &amp; GIẢI THUẬT</span>
+            <span class="mono-tag">SQL SERVER</span>
+            <span class="mono-tag">CISCO NETWORKING ACADEMY</span>
+            <span class="mono-tag">THIẾT KẾ WEB &amp; UX/UI</span>
+          </div>
+        </article>
+
+        <h2 class="display-giant exp-wordmark" aria-hidden="true">EXPERIENCE</h2>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TRANG 4: LIÊN HỆ (CONTACT & CTA)
+         ========================================================= -->
+    <section class="section section-alt contact-section" id="contact" data-page="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="hero-meta-bar contact-meta-bar">
+          <span class="mono-label accent-label">TRANG 04 / 04 — CONNECT &amp; COLLABORATE</span>
+          <span class="mono-label">SẴN SÀNG THỰC TẬP / FREELANCE / DỰ ÁN AI &amp; WEB</span>
+        </div>
+
+        <h2 class="display-giant contact-wordmark" id="contact-title">CONTACT ME</h2>
+
+        <div class="contact-layout">
+          <div class="contact-portrait-col">
+            <svg class="brush-svg contact-brush" aria-hidden="true">
+              <use href="#brush-frame"></use>
+            </svg>
+            <img
+              src="https://jinozgx-god.github.io/KNM_Porfolio/assets/portrait-hero.png"
+              alt="Nguyễn Minh Anh (Jinoz)"
+              class="contact-portrait-img"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="contact-right-stack">
+            <div class="contact-grid-2x2">
+              <article class="contact-item">
+                <span class="mono-label contact-kicker">EMAIL</span>
+                <a
+                  href="mailto:nguyenminanhhh5178@gmail.com"
+                  class="contact-value contact-link"
+                  id="contactEmailLink"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  nguyenminanhhh5178@gmail.com
+                </a>
+                <button type="button" class="copy-email-btn mono-label" id="copyEmailBtn">
+                  Sao chép email
+                </button>
+              </article>
+
+              <article class="contact-item">
+                <span class="mono-label contact-kicker">SỐ ĐIỆN THOẠI</span>
+                <a
+                  href="tel:0774929647"
+                  class="contact-value contact-link"
+                >
+                  0774 929 647
+                </a>
+                <button type="button" class="copy-email-btn mono-label" id="copyPhoneBtn" data-copy="0774929647">
+                  Sao chép SĐT
+                </button>
+              </article>
+
+              <article class="contact-item">
+                <span class="mono-label contact-kicker">GITHUB</span>
+                <a
+                  href="https://github.com/JinozGX-god"
+                  class="contact-value contact-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  github.com/JinozGX-god
+                </a>
+                <span class="contact-note">Mã nguồn &amp; đóng góp dự án AI, Web, IoT</span>
+              </article>
+
+              <article class="contact-item">
+                <span class="mono-label contact-kicker">FACEBOOK</span>
+                <a
+                  href="https://www.facebook.com/minhanh10072007"
+                  class="contact-value contact-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  facebook.com/minhanh10072007
+                </a>
+                <span class="contact-note">Kết nối trực tiếp qua Facebook cá nhân</span>
+              </article>
+            </div>
+
+            <!-- CTA RÕ RÀNG CUỐI TRANG -->
+            <div class="contact-cta-banner">
+              <div class="cta-banner-copy">
+                <span class="mono-label accent-label">CALL TO ACTION</span>
+                <h3 class="cta-banner-title">BẠN ĐANG TÌM KIẾM DEVELOPER CHO DỰ ÁN AI HOẶC WEB?</h3>
+                <p class="cta-banner-desc">
+                  Hãy liên hệ trực tiếp qua Email, Số điện thoại hoặc Facebook để trao đổi về cơ hội
+                  thực tập, hợp tác phát triển sản phẩm hoặc dự án công nghệ tiếp theo.
+                </p>
+              </div>
+              <div class="hero-actions">
+                <a
+                  href="mailto:nguyenminanhhh5178@gmail.com?subject=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
+                  class="btn btn-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Gửi Email Hợp Tác Ngay
+                </a>
+                <a href="tel:0774929647" class="btn btn-outline">
+                  Gọi 0774 929 647
+                </a>
+                <a
+                  href="https://www.facebook.com/minhanh10072007"
+                  class="btn btn-outline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Nhắn Facebook
+                </a>
+                <a
+                  href="https://github.com/JinozGX-god"
+                  class="btn btn-outline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Xem GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 Nguyễn Minh Anh (Jinoz)</p>
+      <nav class="footer-page-nav" aria-label="Chuyển nhanh tới từng trang">
+        <a href="#about" class="mono-label footer-jump">01. Giới thiệu</a>
+        <a href="#projects" class="mono-label footer-jump">02. Dự án</a>
+        <a href="#experience" class="mono-label footer-jump">03. Kinh nghiệm</a>
+        <a href="#contact" class="mono-label footer-jump">04. Liên hệ</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX & CASE STUDY MODAL -->
+  <div
+    class="modal-backdrop"
+    id="caseModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    hidden
+  >
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <span class="mono-label accent-label" id="modalMeta">CASE STUDY</span>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">
+          Đóng [ESC]
+        </button>
+      </div>
+
+      <div class="modal-content-grid">
+        <div class="modal-media-pane">
+          <div class="modal-tabs" id="modalTabs" hidden></div>
+          <div class="modal-img-frame">
+            <img
+              id="modalImage"
+              src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+              alt=""
+            />
+          </div>
+          <div class="modal-media-footer">
+            <p class="mono-label" id="modalCaption"></p>
+            <div class="modal-nav-arrows" id="modalArrows" hidden>
+              <button type="button" class="modal-arrow-btn" id="modalPrevBtn" aria-label="Ảnh trước">
+                ← Trước
+              </button>
+              <button type="button" class="modal-arrow-btn" id="modalNextBtn" aria-label="Ảnh tiếp theo">
+                Tiếp →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-info-pane">
+          <h3 class="modal-title" id="modalTitle"></h3>
+          <p class="modal-summary" id="modalSummary"></p>
+
+          <div class="modal-section">
+            <span class="mono-label modal-sublabel">CHI TIẾT CASE STUDY</span>
+            <ul class="modal-highlights" id="modalHighlights"></ul>
+          </div>
+
+          <div class="modal-section">
+            <span class="mono-label modal-sublabel">CÔNG NGHỆ SỬ DỤNG</span>
+            <div class="tag-row" id="modalTags"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV SUMMARY FALLBACK MODAL -->
+  <div
+    class="modal-backdrop"
+    id="cvModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cvModalTitle"
+    hidden
+  >
+    <div class="modal-dialog modal-dialog-narrow">
+      <div class="modal-topbar">
+        <span class="mono-label accent-label">CURRICULUM VITAE • SUMMARY</span>
+        <button type="button" class="modal-close" id="cvCloseBtn" aria-label="Đóng tóm tắt CV">
+          Đóng [ESC]
+        </button>
+      </div>
+      <div class="cv-preview-body">
+        <h3 class="modal-title" id="cvModalTitle">NGUYỄN MINH ANH (JINOZ)</h3>
+        <p class="modal-summary">
+          Sinh viên năm 2 ngành Trí tuệ nhân tạo — Trường Đại học Lạc Hồng (2025 – Hiện tại) •
+          Full-stack &amp; Frontend Developer tại AI Smart Things Club (AI Lab).
+          Email: nguyenminanhhh5178@gmail.com • SĐT: 0774 929 647.
+        </p>
+        <ul class="modal-highlights">
+          <li>Giải Ba AI Discovery Hackathon 2026 — Hệ thống chiếu sáng thích nghi trên đường (ESP32 / IoT).</li>
+          <li>Phát triển nền tảng AI local-first Sử Ký Số (FastAPI, Next.js, SQLite, ComfyUI / Flux LoRA).</li>
+          <li>Phát triển Frontend &amp; mô phỏng thí nghiệm tương tác cho EduViz AI (trưng bày tại THCS Hùng Vương).</li>
+          <li>Xây dựng hệ thống điểm danh khuôn mặt thời gian thực cho CLB AI Smart Things.</li>
+        </ul>
+        <p class="mono-label cv-hint">
+          Ghi chú: Đặt file <code>cv-nguyen-minh-anh.pdf</code> vào thư mục <code>assets/</code> để tải trực tiếp dưới dạng PDF.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="cvPrintBtn">In / Lưu bản PDF nhanh</button>
+          <a href="#contact" class="btn btn-outline" id="cvGoContactBtn">Đi tới Liên hệ</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  System.Text.RegularExpressions.MatchEvaluator
+</body>
+</html>
