@@ -245,10 +245,19 @@
     });
   }
 
-  /* Active Section Tracking while Scrolling */
+  /* Active Section Tracking + Reading Progress Bar while Scrolling */
   const pageSections = Array.from(document.querySelectorAll('section[data-page]'));
+  const scrollProgress = document.getElementById('scrollProgress');
+
+  const updateScrollProgress = () => {
+    if (!scrollProgress) return;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+  };
 
   const syncActiveNavOnScroll = () => {
+    updateScrollProgress();
     if (!pageSections.length || Date.now() < lockScrollSpyUntil) return;
 
     const nearBottom =
@@ -268,6 +277,8 @@
     }
     setActiveNav(currentId);
   };
+
+  updateScrollProgress();
 
   let scrollTicking = false;
   window.addEventListener(
@@ -301,6 +312,9 @@
       caseCards.forEach((card) => {
         const matches = category === 'all' || card.dataset.category === category;
         card.hidden = !matches;
+        if (matches) {
+          card.classList.add('is-visible');
+        }
       });
     });
   });
@@ -596,6 +610,69 @@
         submitEmailBtn.disabled = false;
         submitEmailBtn.textContent = 'Gửi Email Ngay';
       }
+    });
+  }
+  /* One-Shot Lightweight Scroll Reveal & Subtle Desktop Hero Parallax */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      '.skill-visual-card, .milestone-block, .project-card, .exp-col, .contact-item, .contact-cta-banner'
+    )
+  );
+
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealTargets.length) {
+    document.documentElement.classList.add('reveal-ready');
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal-item');
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+            setTimeout(() => {
+              entry.target.style.transitionDelay = '0ms';
+            }, 520);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.05 }
+    );
+
+    revealTargets.forEach((el) => revealObserver.observe(el));
+  }
+
+  const heroSection = document.querySelector('.hero-section');
+  const canHoverFine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (heroSection && canHoverFine && !prefersReducedMotion) {
+    let parallaxTicking = false;
+    let targetPx = 0;
+    let targetPy = 0;
+
+    heroSection.addEventListener(
+      'mousemove',
+      (event) => {
+        const rect = heroSection.getBoundingClientRect();
+        targetPx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+        targetPy = ((event.clientY - rect.top) / rect.height - 0.5) * 2;
+        if (!parallaxTicking) {
+          window.requestAnimationFrame(() => {
+            heroSection.style.setProperty('--px', targetPx.toFixed(3));
+            heroSection.style.setProperty('--py', targetPy.toFixed(3));
+            parallaxTicking = false;
+          });
+          parallaxTicking = true;
+        }
+      },
+      { passive: true }
+    );
+
+    heroSection.addEventListener('mouseleave', () => {
+      heroSection.style.setProperty('--px', '0');
+      heroSection.style.setProperty('--py', '0');
     });
   }
 })();
