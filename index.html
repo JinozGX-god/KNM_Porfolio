@@ -736,25 +736,17 @@
               <article class="contact-item">
                 <span class="mono-label contact-kicker">EMAIL</span>
                 <a
-                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
+                  href="#quickContactForm"
                   class="contact-value contact-link"
                   id="contactEmailLink"
-                  data-gmail-compose
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  data-focus-form
                 >
                   nguyenminanhhh5178@gmail.com
                 </a>
                 <div class="contact-mini-actions">
-                  <a
-                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
-                    class="copy-email-btn mono-label"
-                    data-gmail-compose
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Mở Gmail
-                  </a>
+                  <button type="button" class="copy-email-btn mono-label" data-focus-form>
+                    Soạn email ngay
+                  </button>
                   <button type="button" class="copy-email-btn mono-label" id="copyEmailBtn">
                     Sao chép
                   </button>
@@ -816,10 +808,10 @@
             <!-- CTA & GỬI EMAIL TRỰC TIẾP CUỐI TRANG -->
             <div class="contact-cta-banner">
               <div class="cta-banner-copy">
-                <span class="mono-label accent-label">SOẠN &amp; GỬI EMAIL NHANH</span>
+                <span class="mono-label accent-label">GỬI EMAIL TRỰC TIẾP</span>
                 <h3 class="cta-banner-title">LIÊN HỆ TRỰC TIẾP VỚI NGUYỄN MINH ANH</h3>
                 <p class="cta-banner-desc">
-                  Điền nhanh nội dung bên dưới rồi bấm Gửi qua Gmail Ngay, hoặc nhắn trực tiếp qua Zalo &amp; Facebook.
+                  Điền thông tin bên dưới để gửi email trực tiếp ngay trên trang (hoạt động trên cả máy tính &amp; điện thoại), hoặc nhắn Zalo / Facebook.
                 </p>
               </div>
 
@@ -828,31 +820,34 @@
                   <input
                     type="text"
                     id="senderName"
+                    name="name"
                     class="quick-input"
                     placeholder="Tên của bạn / Công ty"
                     aria-label="Tên của bạn hoặc công ty"
                     required
                   />
                   <input
-                    type="text"
+                    type="email"
                     id="senderInfo"
+                    name="email"
                     class="quick-input"
-                    placeholder="Email hoặc SĐT phản hồi"
-                    aria-label="Email hoặc số điện thoại phản hồi"
+                    placeholder="Email phản hồi của bạn"
+                    aria-label="Email phản hồi của bạn"
                     required
                   />
                 </div>
                 <textarea
                   id="senderMessage"
+                  name="message"
                   class="quick-input quick-textarea"
-                  rows="2"
+                  rows="3"
                   placeholder="Nội dung trao đổi (thực tập, hợp tác dự án AI / Web...)"
                   aria-label="Nội dung trao đổi"
                   required
                 ></textarea>
                 <div class="hero-actions">
-                  <button type="submit" class="btn btn-primary">
-                    Gửi qua Gmail Ngay
+                  <button type="submit" class="btn btn-primary" id="submitEmailBtn">
+                    Gửi Email Ngay
                   </button>
                   <a
                     href="https://zalo.me/0774929647"
@@ -871,6 +866,7 @@
                     Facebook
                   </a>
                 </div>
+                <p class="form-status mono-label" id="formStatus" role="status" aria-live="polite" hidden></p>
               </form>
             </div>
           </div>

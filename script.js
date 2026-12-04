@@ -508,59 +508,68 @@
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
 
-  /* Quick Contact Form & Smart Gmail Compose (Desktop Web vs Mobile App) */
+  /* Direct In-Page Email Submission via FormSubmit AJAX (works inside iframes & mobile) */
   const quickContactForm = document.getElementById('quickContactForm');
-  const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const submitEmailBtn = document.getElementById('submitEmailBtn');
+  const formStatus = document.getElementById('formStatus');
 
-  const openEmailComposer = ({ to, subject, body }) => {
-    if (isMobileDevice) {
-      // Mobile Gmail app strips query params on mail.google.com links; mailto opens the Compose screen directly.
-      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        body
-      )}`;
-      window.open(mailtoUrl, '_top');
-      return;
-    }
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      to
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  const buildEmailPayload = () => {
-    const name = document.getElementById('senderName')?.value.trim() || 'Khách truy cập';
-    const info = document.getElementById('senderInfo')?.value.trim() || '';
-    const msg = document.getElementById('senderMessage')?.value.trim() || '';
-    const subject = `[Portfolio Jinoz] Liên hệ từ ${name}`;
-    const bodyLines = [
-      `Người gửi: ${name}`,
-      info ? `Thông tin phản hồi: ${info}` : '',
-      '',
-      msg
-    ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
-    return {
-      to: 'nguyenminanhhh5178@gmail.com',
-      subject,
-      body: bodyLines.join('\n')
-    };
-  };
-
-  document.querySelectorAll('[data-gmail-compose]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (!isMobileDevice) return;
-      event.preventDefault();
-      openEmailComposer({
-        to: 'nguyenminanhhh5178@gmail.com',
-        subject: 'Lien he hop tac - Portfolio Nguyen Minh Anh',
-        body: ''
-      });
+  document.querySelectorAll('[data-focus-form]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      const nameInput = document.getElementById('senderName');
+      if (!nameInput) return;
+      if (trigger.tagName === 'A') event.preventDefault();
+      quickContactForm?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => nameInput.focus(), 250);
     });
   });
 
-  if (quickContactForm) {
-    quickContactForm.addEventListener('submit', (event) => {
+  if (quickContactForm && submitEmailBtn && formStatus) {
+    quickContactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      openEmailComposer(buildEmailPayload());
+      const name = document.getElementById('senderName')?.value.trim() || '';
+      const email = document.getElementById('senderInfo')?.value.trim() || '';
+      const message = document.getElementById('senderMessage')?.value.trim() || '';
+
+      submitEmailBtn.disabled = true;
+      submitEmailBtn.textContent = 'Đang gửi...';
+      formStatus.hidden = true;
+      formStatus.classList.remove('is-error');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/nguyenminanhhh5178@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `[Portfolio Jinoz] Tin nhắn mới từ ${name}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'Send failed');
+        }
+
+        formStatus.textContent =
+          'Đã gửi email thành công tới nguyenminanhhh5178@gmail.com! Cảm ơn bạn đã liên hệ.';
+        formStatus.hidden = false;
+        quickContactForm.reset();
+      } catch {
+        formStatus.textContent =
+          'Chưa gửi được lúc này — bạn vui lòng bấm Sao chép email (nguyenminanhhh5178@gmail.com) hoặc nhắn trực tiếp qua Zalo.';
+        formStatus.classList.add('is-error');
+        formStatus.hidden = false;
+      } finally {
+        submitEmailBtn.disabled = false;
+        submitEmailBtn.textContent = 'Gửi Email Ngay';
+      }
     });
   }
 })();

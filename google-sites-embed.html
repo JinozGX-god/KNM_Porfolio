@@ -1160,6 +1160,21 @@ a {
   min-height: 4.5rem;
 }
 
+.form-status {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-main);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.form-status.is-error {
+  border-left-color: #B91C1C;
+  color: #991B1B;
+}
+
 /* FOOTER */
 .site-footer {
   background-color: var(--bg-main);
@@ -2206,25 +2221,17 @@ a {
               <article class="contact-item">
                 <span class="mono-label contact-kicker">EMAIL</span>
                 <a
-                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
+                  href="#quickContactForm"
                   class="contact-value contact-link"
                   id="contactEmailLink"
-                  data-gmail-compose
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  data-focus-form
                 >
                   nguyenminanhhh5178@gmail.com
                 </a>
                 <div class="contact-mini-actions">
-                  <a
-                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
-                    class="copy-email-btn mono-label"
-                    data-gmail-compose
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Mở Gmail
-                  </a>
+                  <button type="button" class="copy-email-btn mono-label" data-focus-form>
+                    Soạn email ngay
+                  </button>
                   <button type="button" class="copy-email-btn mono-label" id="copyEmailBtn">
                     Sao chép
                   </button>
@@ -2286,10 +2293,10 @@ a {
             <!-- CTA & GỬI EMAIL TRỰC TIẾP CUỐI TRANG -->
             <div class="contact-cta-banner">
               <div class="cta-banner-copy">
-                <span class="mono-label accent-label">SOẠN &amp; GỬI EMAIL NHANH</span>
+                <span class="mono-label accent-label">GỬI EMAIL TRỰC TIẾP</span>
                 <h3 class="cta-banner-title">LIÊN HỆ TRỰC TIẾP VỚI NGUYỄN MINH ANH</h3>
                 <p class="cta-banner-desc">
-                  Điền nhanh nội dung bên dưới rồi bấm Gửi qua Gmail Ngay, hoặc nhắn trực tiếp qua Zalo &amp; Facebook.
+                  Điền thông tin bên dưới để gửi email trực tiếp ngay trên trang (hoạt động trên cả máy tính &amp; điện thoại), hoặc nhắn Zalo / Facebook.
                 </p>
               </div>
 
@@ -2298,31 +2305,34 @@ a {
                   <input
                     type="text"
                     id="senderName"
+                    name="name"
                     class="quick-input"
                     placeholder="Tên của bạn / Công ty"
                     aria-label="Tên của bạn hoặc công ty"
                     required
                   />
                   <input
-                    type="text"
+                    type="email"
                     id="senderInfo"
+                    name="email"
                     class="quick-input"
-                    placeholder="Email hoặc SĐT phản hồi"
-                    aria-label="Email hoặc số điện thoại phản hồi"
+                    placeholder="Email phản hồi của bạn"
+                    aria-label="Email phản hồi của bạn"
                     required
                   />
                 </div>
                 <textarea
                   id="senderMessage"
+                  name="message"
                   class="quick-input quick-textarea"
-                  rows="2"
+                  rows="3"
                   placeholder="Nội dung trao đổi (thực tập, hợp tác dự án AI / Web...)"
                   aria-label="Nội dung trao đổi"
                   required
                 ></textarea>
                 <div class="hero-actions">
-                  <button type="submit" class="btn btn-primary">
-                    Gửi qua Gmail Ngay
+                  <button type="submit" class="btn btn-primary" id="submitEmailBtn">
+                    Gửi Email Ngay
                   </button>
                   <a
                     href="https://zalo.me/0774929647"
@@ -2341,6 +2351,7 @@ a {
                     Facebook
                   </a>
                 </div>
+                <p class="form-status mono-label" id="formStatus" role="status" aria-live="polite" hidden></p>
               </form>
             </div>
           </div>
@@ -2933,59 +2944,68 @@ a {
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
 
-  /* Quick Contact Form & Smart Gmail Compose (Desktop Web vs Mobile App) */
+  /* Direct In-Page Email Submission via FormSubmit AJAX (works inside iframes & mobile) */
   const quickContactForm = document.getElementById('quickContactForm');
-  const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const submitEmailBtn = document.getElementById('submitEmailBtn');
+  const formStatus = document.getElementById('formStatus');
 
-  const openEmailComposer = ({ to, subject, body }) => {
-    if (isMobileDevice) {
-      // Mobile Gmail app strips query params on mail.google.com links; mailto opens the Compose screen directly.
-      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        body
-      )}`;
-      window.open(mailtoUrl, '_top');
-      return;
-    }
-    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-      to
-    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-  };
-
-  const buildEmailPayload = () => {
-    const name = document.getElementById('senderName')?.value.trim() || 'Khách truy cập';
-    const info = document.getElementById('senderInfo')?.value.trim() || '';
-    const msg = document.getElementById('senderMessage')?.value.trim() || '';
-    const subject = `[Portfolio Jinoz] Liên hệ từ ${name}`;
-    const bodyLines = [
-      `Người gửi: ${name}`,
-      info ? `Thông tin phản hồi: ${info}` : '',
-      '',
-      msg
-    ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
-    return {
-      to: 'nguyenminanhhh5178@gmail.com',
-      subject,
-      body: bodyLines.join('\n')
-    };
-  };
-
-  document.querySelectorAll('[data-gmail-compose]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      if (!isMobileDevice) return;
-      event.preventDefault();
-      openEmailComposer({
-        to: 'nguyenminanhhh5178@gmail.com',
-        subject: 'Lien he hop tac - Portfolio Nguyen Minh Anh',
-        body: ''
-      });
+  document.querySelectorAll('[data-focus-form]').forEach((trigger) => {
+    trigger.addEventListener('click', (event) => {
+      const nameInput = document.getElementById('senderName');
+      if (!nameInput) return;
+      if (trigger.tagName === 'A') event.preventDefault();
+      quickContactForm?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => nameInput.focus(), 250);
     });
   });
 
-  if (quickContactForm) {
-    quickContactForm.addEventListener('submit', (event) => {
+  if (quickContactForm && submitEmailBtn && formStatus) {
+    quickContactForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      openEmailComposer(buildEmailPayload());
+      const name = document.getElementById('senderName')?.value.trim() || '';
+      const email = document.getElementById('senderInfo')?.value.trim() || '';
+      const message = document.getElementById('senderMessage')?.value.trim() || '';
+
+      submitEmailBtn.disabled = true;
+      submitEmailBtn.textContent = 'Đang gửi...';
+      formStatus.hidden = true;
+      formStatus.classList.remove('is-error');
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/nguyenminanhhh5178@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: `[Portfolio Jinoz] Tin nhắn mới từ ${name}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'Send failed');
+        }
+
+        formStatus.textContent =
+          'Đã gửi email thành công tới nguyenminanhhh5178@gmail.com! Cảm ơn bạn đã liên hệ.';
+        formStatus.hidden = false;
+        quickContactForm.reset();
+      } catch {
+        formStatus.textContent =
+          'Chưa gửi được lúc này — bạn vui lòng bấm Sao chép email (nguyenminanhhh5178@gmail.com) hoặc nhắn trực tiếp qua Zalo.';
+        formStatus.classList.add('is-error');
+        formStatus.hidden = false;
+      } finally {
+        submitEmailBtn.disabled = false;
+        submitEmailBtn.textContent = 'Gửi Email Ngay';
+      }
     });
   }
 })();

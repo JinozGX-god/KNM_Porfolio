@@ -1140,6 +1140,21 @@ a {
   min-height: 4.5rem;
 }
 
+.form-status {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background-color: var(--bg-main);
+  color: var(--ink);
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+
+.form-status.is-error {
+  border-left-color: #B91C1C;
+  color: #991B1B;
+}
+
 /* FOOTER */
 .site-footer {
   background-color: var(--bg-main);
