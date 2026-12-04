@@ -2270,10 +2270,28 @@ a {
                   class="contact-value contact-link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  referrerpolicy="no-referrer"
                 >
                   github.com/JinozGX-god
                 </a>
-                <span class="contact-note">Mã nguồn &amp; đóng góp dự án AI, Web, IoT</span>
+                <div class="contact-mini-actions">
+                  <a
+                    href="https://github.com/JinozGX-god"
+                    class="copy-email-btn mono-label"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                  >
+                    Mở GitHub
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-email-btn mono-label"
+                    data-copy="https://github.com/JinozGX-god"
+                  >
+                    Sao chép link
+                  </button>
+                </div>
               </article>
 
               <article class="contact-item">
@@ -2283,10 +2301,28 @@ a {
                   class="contact-value contact-link"
                   target="_blank"
                   rel="noopener noreferrer"
+                  referrerpolicy="no-referrer"
                 >
                   facebook.com/minhanh10072007
                 </a>
-                <span class="contact-note">Kết nối trực tiếp qua Facebook cá nhân</span>
+                <div class="contact-mini-actions">
+                  <a
+                    href="https://www.facebook.com/minhanh10072007"
+                    class="copy-email-btn mono-label"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
+                  >
+                    Mở Facebook
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-email-btn mono-label"
+                    data-copy="https://www.facebook.com/minhanh10072007"
+                  >
+                    Sao chép link
+                  </button>
+                </div>
               </article>
             </div>
 
@@ -2347,6 +2383,7 @@ a {
                     class="btn btn-outline"
                     target="_blank"
                     rel="noopener noreferrer"
+                    referrerpolicy="no-referrer"
                   >
                     Facebook
                   </a>
@@ -2941,8 +2978,9 @@ a {
     contactEmailLink ? contactEmailLink.textContent.trim() : 'nguyenminanhhh5178@gmail.com',
     'Sao chép'
   );
-  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
-  bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    bindCopyButton(btn, btn.dataset.copy || '', btn.textContent.trim());
+  });
 
   /* Direct In-Page Email Submission via Web3Forms (FormData simple POST, zero OPTIONS preflight) */
   const WEB3FORMS_ACCESS_KEY = '1f2d988c-b9c7-44da-8787-ba7d490b8930';

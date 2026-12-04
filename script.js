@@ -505,8 +505,9 @@
     contactEmailLink ? contactEmailLink.textContent.trim() : 'nguyenminanhhh5178@gmail.com',
     'Sao chép'
   );
-  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
-  bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    bindCopyButton(btn, btn.dataset.copy || '', btn.textContent.trim());
+  });
 
   /* Direct In-Page Email Submission via Web3Forms (FormData simple POST, zero OPTIONS preflight) */
   const WEB3FORMS_ACCESS_KEY = '1f2d988c-b9c7-44da-8787-ba7d490b8930';
