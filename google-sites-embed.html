@@ -213,7 +213,7 @@
 
           <div class="filter-bar" role="group" aria-label="Lọc dự án theo lĩnh vực">
             <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-              Tất cả (5)
+              Tất cả (6)
             </button>
             <button type="button" class="filter-btn" data-filter="ai-iot" aria-pressed="false">
               AI &amp; IoT
@@ -228,12 +228,9 @@
         </div>
 
         <div class="projects-grid-clean" id="projectsGrid">
-          <!-- CASE STUDY 01 (FEATURED FULL-WIDTH) -->
-          <article class="project-card project-featured" data-category="ai-iot" data-project-id="sukiso">
+          <!-- CASE STUDY 01 -->
+          <article class="project-card" data-category="ai-iot" data-project-id="sukiso">
             <div class="project-visual">
-              <svg class="brush-svg project-brush" aria-hidden="true">
-                <use href="#brush-frame"></use>
-              </svg>
               <button
                 type="button"
                 class="project-image-btn"
@@ -267,7 +264,7 @@
               </ul>
 
               <div class="project-footer">
-                <span class="mono-tech">FastAPI • Next.js • SQLite • ComfyUI • Flux / LoRA</span>
+                <span class="mono-tech">FastAPI • Next.js • SQLite • ComfyUI</span>
                 <button type="button" class="inline-link-btn" data-open-project="sukiso">
                   Xem chi tiết →
                 </button>
@@ -278,6 +275,20 @@
           <!-- CASE STUDY 02: EDUVIZ AI (DUAL IMAGE) -->
           <article class="project-card" data-category="edtech-web" data-project-id="eduviz">
             <div class="project-visual">
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="eduviz"
+                aria-label="Phóng to ảnh Case Study EduViz AI"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-eduviz-fe.jpg"
+                  alt="EduViz AI — Giao diện Frontend Trợ lý giảng dạy"
+                  class="card-active-img"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
               <div class="dual-tabs" role="tablist" aria-label="Chuyển ảnh dự án EduViz AI">
                 <button
                   type="button"
@@ -300,20 +311,6 @@
                   02. Mô phỏng thí nghiệm
                 </button>
               </div>
-              <button
-                type="button"
-                class="project-image-btn"
-                data-open-project="eduviz"
-                aria-label="Phóng to ảnh Case Study EduViz AI"
-              >
-                <img
-                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-eduviz-fe.jpg"
-                  alt="EduViz AI — Giao diện Frontend Trợ lý giảng dạy"
-                  class="card-active-img"
-                  loading="lazy"
-                />
-                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
-              </button>
             </div>
 
             <div class="project-body">
@@ -342,41 +339,18 @@
             </div>
           </article>
 
-          <!-- CASE STUDY 03: CHIẾU SÁNG THÍCH NGHI (DUAL IMAGE) -->
+          <!-- CASE STUDY 03: DỰ ÁN ESP32 CHIẾU SÁNG THÍCH NGHI (TÁCH RIÊNG) -->
           <article class="project-card" data-category="ai-iot" data-project-id="smart-light">
             <div class="project-visual">
-              <div class="dual-tabs" role="tablist" aria-label="Chuyển ảnh dự án Chiếu sáng thích nghi">
-                <button
-                  type="button"
-                  class="dual-tab is-active"
-                  role="tab"
-                  aria-selected="true"
-                  data-switch-card="smart-light"
-                  data-img-index="0"
-                >
-                  01. Mạch ESP32
-                </button>
-                <button
-                  type="button"
-                  class="dual-tab"
-                  role="tab"
-                  aria-selected="false"
-                  data-switch-card="smart-light"
-                  data-img-index="1"
-                >
-                  02. Giải Ba Hackathon
-                </button>
-              </div>
               <button
                 type="button"
                 class="project-image-btn"
                 data-open-project="smart-light"
-                aria-label="Phóng to ảnh Case Study Hệ thống chiếu sáng thích nghi"
+                aria-label="Phóng to ảnh Dự án ESP32 Chiếu sáng thích nghi"
               >
                 <img
                   src="https://jinozgx-god.github.io/KNM_Porfolio/assets/project-smart-light.png"
                   alt="Mô hình phần cứng ESP32 Hệ thống chiếu sáng thích nghi trên đường"
-                  class="card-active-img"
                   loading="lazy"
                 />
                 <span class="zoom-pill mono-label">CASE STUDY [+]</span>
@@ -386,18 +360,18 @@
             <div class="project-body">
               <div class="project-meta">
                 <span class="project-index">03</span>
-                <span class="mono-label accent-label">IOT &amp; EMBEDDED • HARDWARE &amp; CONTROL</span>
+                <span class="mono-label accent-label">IOT &amp; ESP32 • HARDWARE &amp; CONTROL</span>
               </div>
               <h3 class="project-title">
                 <button type="button" class="project-title-btn" data-open-project="smart-light">
-                  HỆ THỐNG CHIẾU SÁNG THÍCH NGHI TRÊN ĐƯỜNG
+                  HỆ THỐNG CHIẾU SÁNG THÍCH NGHI (ESP32)
                 </button>
               </h3>
 
               <ul class="case-points">
                 <li><strong>Mục tiêu:</strong> Giảm lãng phí điện năng khi đèn đường bật tối đa suốt đêm lúc vắng xe.</li>
-                <li><strong>Giải pháp:</strong> Lắp mạch ESP32 + cảm biến ánh sáng &amp; chuyển động, lập trình C/C++ điều chỉnh công suất.</li>
-                <li><strong>Kết quả:</strong> Đạt <strong>Giải Ba AI Discovery Hackathon 2026</strong> tại ĐH Lạc Hồng.</li>
+                <li><strong>Giải pháp:</strong> Lắp mạch ESP32 + cảm biến ánh sáng &amp; chuyển động, lập trình C/C++ điều chỉnh độ sáng tự động.</li>
+                <li><strong>Kết quả:</strong> Mô hình mạch <strong>vận hành ổn định theo thời gian thực</strong>, đáp ứng ngưỡng sáng linh hoạt.</li>
               </ul>
 
               <div class="project-footer">
@@ -409,7 +383,51 @@
             </div>
           </article>
 
-          <!-- CASE STUDY 04: ĐIỂM DANH KHUÔN MẶT -->
+          <!-- CASE STUDY 04: DỰ ÁN AI DISCOVERY HACKATHON 2026 (TÁCH RIÊNG) -->
+          <article class="project-card" data-category="ai-iot" data-project-id="hackathon-2026">
+            <div class="project-visual">
+              <button
+                type="button"
+                class="project-image-btn"
+                data-open-project="hackathon-2026"
+                aria-label="Phóng to ảnh Giải Ba AI Discovery Hackathon 2026"
+              >
+                <img
+                  src="https://jinozgx-god.github.io/KNM_Porfolio/assets/award-hackathon-2026.jpg"
+                  alt="Giải Ba cuộc thi AI Discovery Hackathon 2026 tại Đại học Lạc Hồng"
+                  loading="lazy"
+                />
+                <span class="zoom-pill mono-label">CASE STUDY [+]</span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">04</span>
+                <span class="mono-label accent-label">HACKATHON • GIẢI BA 2026</span>
+              </div>
+              <h3 class="project-title">
+                <button type="button" class="project-title-btn" data-open-project="hackathon-2026">
+                  DỰ ÁN AI DISCOVERY HACKATHON 2026
+                </button>
+              </h3>
+
+              <ul class="case-points">
+                <li><strong>Mục tiêu:</strong> Xây dựng giải pháp công nghệ ứng dụng AI giải quyết bài toán thực tiễn trong thời gian thi giới hạn.</li>
+                <li><strong>Giải pháp:</strong> Phối hợp nhóm thiết kế kiến trúc, hoàn thiện nguyên mẫu sản phẩm và demo trực tiếp trước ban giám khảo.</li>
+                <li><strong>Kết quả:</strong> Xuất sắc đạt <strong>Giải Ba chung cuộc</strong> tại AI Discovery Hackathon 2026 (ĐH Lạc Hồng).</li>
+              </ul>
+
+              <div class="project-footer">
+                <span class="mono-tech">AI Application • Rapid Prototyping • ĐH Lạc Hồng</span>
+                <button type="button" class="inline-link-btn" data-open-project="hackathon-2026">
+                  Xem chi tiết →
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE STUDY 05: ĐIỂM DANH KHUÔN MẶT -->
           <article class="project-card" data-category="ai-iot" data-project-id="face-attendance">
             <div class="project-visual">
               <button
@@ -429,7 +447,7 @@
 
             <div class="project-body">
               <div class="project-meta">
-                <span class="project-index">04</span>
+                <span class="project-index">05</span>
                 <span class="mono-label accent-label">COMPUTER VISION • CV DEVELOPER</span>
               </div>
               <h3 class="project-title">
@@ -453,7 +471,7 @@
             </div>
           </article>
 
-          <!-- CASE STUDY 05: NEXUSHR -->
+          <!-- CASE STUDY 06: NEXUSHR -->
           <article class="project-card" data-category="dashboard" data-project-id="nexushr">
             <div class="project-visual">
               <button
@@ -473,8 +491,8 @@
 
             <div class="project-body">
               <div class="project-meta">
-                <span class="project-index">05</span>
-                <span class="mono-label accent-label">DASHBOARD &amp; DATA • FRONTEND &amp; PAYROLL LOGIC</span>
+                <span class="project-index">06</span>
+                <span class="mono-label accent-label">DASHBOARD &amp; DATA • FRONTEND &amp; PAYROLL</span>
               </div>
               <h3 class="project-title">
                 <button type="button" class="project-title-btn" data-open-project="nexushr">
@@ -534,8 +552,8 @@
               <span class="mono-badge">GIẢI THƯỞNG • 2026</span>
               <h3 class="exp-heading">GIẢI BA — AI DISCOVERY HACKATHON 2026</h3>
               <p class="exp-copy">
-                Đạt Giải Ba tại Trường Đại học Lạc Hồng với dự án <strong>Hệ thống chiếu sáng
-                thích nghi trên đường</strong> (ESP32 &amp; cảm biến tự động tiết kiệm năng lượng).
+                Đạt Giải Ba tại cuộc thi <strong>AI Discovery Hackathon 2026</strong> do Trường Đại học
+                Lạc Hồng tổ chức với sản phẩm ứng dụng AI hoàn thiện và thuyết trình trước hội đồng giám khảo.
               </p>
             </div>
           </article>
@@ -848,7 +866,8 @@
           Email: nguyenminanhhh5178@gmail.com • SĐT: 0774 929 647.
         </p>
         <ul class="modal-highlights">
-          <li>Giải Ba AI Discovery Hackathon 2026 — Hệ thống chiếu sáng thích nghi trên đường (ESP32 / IoT).</li>
+          <li>Giải Ba AI Discovery Hackathon 2026 tại Trường Đại học Lạc Hồng.</li>
+          <li>Phát triển mô hình IoT Hệ thống chiếu sáng thích nghi trên đường (ESP32 &amp; cảm biến).</li>
           <li>Phát triển nền tảng AI local-first Sử Ký Số (FastAPI, Next.js, SQLite, ComfyUI / Flux LoRA).</li>
           <li>Phát triển Frontend &amp; mô phỏng thí nghiệm tương tác cho EduViz AI (trưng bày tại THCS Hùng Vương).</li>
           <li>Xây dựng hệ thống điểm danh khuôn mặt thời gian thực cho CLB AI Smart Things.</li>

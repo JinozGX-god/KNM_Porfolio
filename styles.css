@@ -12,8 +12,8 @@
   --font-display: 'Barlow Condensed', 'Oswald', sans-serif;
   --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
-  --container-max: 1320px;
-  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --container-max: 100%;
+  --gutter: clamp(1rem, 2.4vw, 2.75rem);
   --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -86,8 +86,8 @@ a {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(4.5rem, 16vw, 13rem);
-  line-height: 0.86;
+  font-size: clamp(4.5rem, 17vw, 15.5rem);
+  line-height: 0.85;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--accent);
@@ -261,7 +261,7 @@ a {
 /* Sections */
 .section {
   position: relative;
-  padding-block: clamp(3.5rem, 6.5vw, 5.75rem);
+  padding-block: clamp(2.5rem, 4.2vw, 3.75rem);
   border-bottom: 1px solid var(--border-hairline);
   scroll-margin-top: 4.25rem;
 }
@@ -276,9 +276,9 @@ a {
 .section-header-row {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
-  padding-bottom: 1.5rem;
-  margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  gap: 0.4rem;
+  padding-bottom: 1.1rem;
+  margin-bottom: clamp(1.35rem, 2.5vw, 2rem);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -292,8 +292,8 @@ a {
    PAGE 1: COVER + ABOUT ME + CORE SKILLS
    ========================================================= */
 .hero-section {
-  padding-top: clamp(1.75rem, 3.5vw, 2.75rem);
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-bottom: clamp(2rem, 3.5vw, 3rem);
   overflow: hidden;
   background:
     radial-gradient(circle at 80% 15%, rgba(0, 71, 171, 0.09) 0%, transparent 45%),
@@ -306,14 +306,14 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--border-hairline);
 }
 
 .hero-stage {
   position: relative;
-  min-height: clamp(27rem, 52vw, 41rem);
-  padding-top: clamp(1.25rem, 3vw, 2.5rem);
+  min-height: clamp(25rem, 46vw, 38rem);
+  padding-top: clamp(1rem, 2.2vw, 1.75rem);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   grid-template-rows: auto 1fr;
@@ -329,50 +329,50 @@ a {
   position: relative;
   z-index: 2;
   pointer-events: none;
-  margin-top: clamp(0.25rem, 1.5vw, 0.75rem);
+  margin-top: clamp(0.15rem, 1vw, 0.5rem);
 }
 
 .hero-brush {
   position: absolute;
   left: 50%;
-  top: clamp(4.75rem, 12vw, 9.5rem);
-  transform: translateX(-50%) rotate(-3deg);
-  width: min(56rem, 96%);
-  height: clamp(10rem, 21vw, 17rem);
+  top: clamp(4.5rem, 11vw, 9rem);
+  transform: translateX(-50%) rotate(-2.5deg);
+  width: min(74rem, 96%);
+  height: clamp(10rem, 20vw, 17rem);
   z-index: 1;
   opacity: 0.9;
 }
 
 .hero-portrait-wrap {
-  grid-column: 2 / 8;
+  grid-column: 1 / 7;
   grid-row: 1 / 3;
   align-self: end;
   justify-self: center;
   position: relative;
   z-index: 3;
-  width: min(30rem, 100%);
-  margin-top: clamp(2rem, 5.5vw, 5rem);
+  width: min(32rem, 100%);
+  margin-top: clamp(1.75rem, 5vw, 4.5rem);
 }
 
 .hero-portrait {
   width: 100%;
-  max-height: clamp(23rem, 45vw, 37.5rem);
+  max-height: clamp(22rem, 43vw, 36rem);
   object-fit: contain;
   object-position: bottom center;
   filter: drop-shadow(0 18px 28px rgba(17, 24, 39, 0.16));
 }
 
 .hero-intro-card {
-  grid-column: 8 / 13;
+  grid-column: 7 / 13;
   grid-row: 2;
   align-self: end;
   position: relative;
   z-index: 4;
-  background-color: rgba(255, 255, 255, 0.94);
+  background-color: rgba(255, 255, 255, 0.95);
   border: 1px solid var(--border-strong);
   box-shadow: 0 12px 32px rgba(0, 71, 171, 0.06);
-  padding: clamp(1.25rem, 2.4vw, 1.85rem);
-  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  padding: clamp(1.25rem, 2.4vw, 1.9rem);
+  margin-bottom: clamp(1rem, 2.2vw, 1.75rem);
 }
 
 .hero-role-title {
@@ -400,7 +400,7 @@ a {
 
 /* Integrated 5 Core Skills Band inside Page 1 */
 .about-skills-band {
-  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  margin-top: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .band-header {
@@ -521,17 +521,16 @@ a {
 
 .projects-grid-clean {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: clamp(1.5rem, 2.6vw, 2.25rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.15rem, 2vw, 1.75rem);
 }
 
 .project-card {
-  grid-column: span 6;
   display: flex;
   flex-direction: column;
   background-color: var(--surface-card);
   border: 1px solid var(--border-strong);
-  padding: clamp(1.25rem, 2.2vw, 1.75rem);
+  padding: clamp(1.1rem, 1.8vw, 1.45rem);
   box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -582,7 +581,8 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem;
-  margin-bottom: 0.65rem;
+  margin-top: 0.65rem;
+  margin-bottom: 0;
 }
 
 .dual-tab {
@@ -937,7 +937,7 @@ a {
 }
 
 .contact-portrait-col {
-  grid-column: 1 / 5;
+  grid-column: 1 / 4;
   position: relative;
   display: flex;
   justify-content: center;
@@ -964,11 +964,11 @@ a {
 }
 
 .contact-right-stack {
-  grid-column: 5 / 13;
+  grid-column: 4 / 13;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  gap: 1.35rem;
+  margin-bottom: clamp(2rem, 3.5vw, 3rem);
 }
 
 .contact-grid-2x2 {
@@ -1264,19 +1264,13 @@ a {
 }
 
 /* RESPONSIVE BREAKPOINTS */
-@media (max-width: 1120px) {
+@media (max-width: 1180px) {
   .core-skills-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-featured {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .project-featured .project-body {
-    padding-top: 1.25rem;
+  .projects-grid-clean {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .exp-columns-3 {
@@ -1364,12 +1358,8 @@ a {
     font-size: clamp(3.9rem, 16vw, 7rem);
   }
 
-  .project-card,
-  .project-featured {
-    grid-column: span 12;
-  }
-
   .core-skills-grid,
+  .projects-grid-clean,
   .exp-columns-3,
   .contact-grid-2x2 {
     grid-template-columns: 1fr;

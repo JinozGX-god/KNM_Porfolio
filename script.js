@@ -68,32 +68,47 @@
       ]
     },
     'smart-light': {
-      meta: '03 / AI & IOT • GIẢI BA AI DISCOVERY HACKATHON 2026',
-      title: 'HỆ THỐNG CHIẾU SÁNG THÍCH NGHI TRÊN ĐƯỜNG',
+      meta: '03 / IOT & ESP32 • HARDWARE & CONTROL DEVELOPER',
+      title: 'HỆ THỐNG CHIẾU SÁNG THÍCH NGHI (ESP32)',
       summary:
         'Mô hình IoT tự động điều chỉnh cường độ chiếu sáng đường phố thích nghi theo lưu lượng phương tiện và ánh sáng môi trường nhằm tiết kiệm năng lượng.',
       highlights: [
         'Vai trò: IoT Hardware & Adaptive Control Developer.',
         'Đề bài: Giảm lãng phí điện năng khi hệ thống đèn đường bật tối đa công suất suốt đêm ngay cả lúc vắng xe.',
         'Quy trình & Giải pháp: Thiết kế mạch ESP32 tích hợp cảm biến ánh sáng và cảm biến chuyển động; lập trình Embedded C/C++ điều tiết độ sáng thích nghi.',
-        'Kết quả: Mô hình hoạt động thời gian thực ổn định và đạt Giải Ba cuộc thi AI Discovery Hackathon 2026 tại ĐH Lạc Hồng.'
+        'Kết quả: Mô hình phần cứng hoạt động ổn định theo thời gian thực, đáp ứng ngưỡng sáng tự động.'
       ],
       tags: ['IoT', 'ESP32', 'Cảm biến thích nghi', 'Embedded C/C++'],
       images: [
         {
           src: 'assets/project-smart-light.png',
-          label: '01. Mô hình mạch ESP32',
+          label: 'Mô hình mạch ESP32',
           caption: 'Mô hình thử nghiệm phần cứng ESP32 và cảm biến hệ thống chiếu sáng thích nghi'
-        },
+        }
+      ]
+    },
+    'hackathon-2026': {
+      meta: '04 / HACKATHON • GIẢI BA AI DISCOVERY HACKATHON 2026',
+      title: 'DỰ ÁN AI DISCOVERY HACKATHON 2026',
+      summary:
+        'Sản phẩm ứng dụng AI xây dựng và trình diễn trực tiếp trong khuôn khổ cuộc thi AI Discovery Hackathon 2026 tại Trường Đại học Lạc Hồng.',
+      highlights: [
+        'Vai trò: Thành viên nhóm phát triển giải pháp AI & nguyên mẫu sản phẩm.',
+        'Đề bài: Xây dựng giải pháp công nghệ ứng dụng AI giải quyết bài toán thực tiễn trong thời gian thi giới hạn.',
+        'Quy trình & Giải pháp: Phối hợp thiết kế kiến trúc hệ thống, hoàn thiện sản phẩm demo và thuyết trình trước hội đồng giám khảo.',
+        'Kết quả: Xuất sắc đạt Giải Ba chung cuộc tại AI Discovery Hackathon 2026 (ĐH Lạc Hồng).'
+      ],
+      tags: ['AI Application', 'Rapid Prototyping', 'AI Discovery Hackathon 2026', 'ĐH Lạc Hồng'],
+      images: [
         {
           src: 'assets/award-hackathon-2026.jpg',
-          label: '02. Giải Ba Hackathon 2026',
+          label: 'Giải Ba Hackathon 2026',
           caption: 'Bảng giải thưởng Giải Ba — AI Discovery Hackathon 2026 tại ĐH Lạc Hồng'
         }
       ]
     },
     'face-attendance': {
-      meta: '04 / COMPUTER VISION • LAB OPERATIONS',
+      meta: '05 / COMPUTER VISION • LAB OPERATIONS',
       title: 'HỆ THỐNG ĐIỂM DANH KHUÔN MẶT — AI SMART THINGS',
       summary:
         'Ứng dụng nhận diện khuôn mặt thời gian thực qua camera cho CLB AI Smart Things (ĐH Lạc Hồng), tự động ghi nhận giờ check-in/out sáng–chiều và xuất dữ liệu.',
@@ -113,7 +128,7 @@
       ]
     },
     nexushr: {
-      meta: '05 / DASHBOARD & DATA • HRM & PAYROLL SUITE',
+      meta: '06 / DASHBOARD & DATA • HRM & PAYROLL SUITE',
       title: 'NEXUSHR — QUẢN LÝ NHÂN SỰ & TÍNH TIỀN LƯƠNG',
       summary:
         'Nền tảng HRM & Payroll Suite theo dõi biến động nhân sự thời gian thực, tự động tính quỹ lương thực lĩnh (Gross/Net, BHXH & thuế TNCN) và trực quan hóa dữ liệu.',
@@ -139,22 +154,17 @@
       meta: 'ACHIEVEMENT • ĐẠI HỌC LẠC HỒNG 2026',
       title: 'GIẢI BA — AI DISCOVERY HACKATHON 2026',
       summary:
-        'Dự án Hệ thống chiếu sáng thích nghi trên đường ứng dụng ESP32 và cảm biến thông minh để tự động điều tiết công suất đèn đường theo mật độ phương tiện và ánh sáng tự nhiên.',
+        'Thành tích Giải Ba tại cuộc thi AI Discovery Hackathon 2026 do Trường Đại học Lạc Hồng tổ chức với giải pháp ứng dụng AI hoàn thiện và thuyết trình trực tiếp trước ban giám khảo.',
       highlights: [
-        'Phát triển nguyên mẫu phần cứng và logic điều khiển thích nghi trong khuôn khổ Hackathon.',
+        'Phát triển nguyên mẫu giải pháp AI trong thời gian thi Hackathon.',
         'Đạt Giải Ba chung cuộc tại AI Discovery Hackathon 2026 tổ chức ở Trường Đại học Lạc Hồng.'
       ],
-      tags: ['AI Discovery Hackathon 2026', 'IoT', 'ESP32', 'Smart Lighting'],
+      tags: ['AI Discovery Hackathon 2026', 'AI Application', 'ĐH Lạc Hồng'],
       images: [
         {
           src: 'assets/award-hackathon-2026.jpg',
           label: 'Ảnh giải thưởng',
           caption: 'Khoảnh khắc đạt Giải Ba cuộc thi AI Discovery Hackathon 2026'
-        },
-        {
-          src: 'assets/project-smart-light.png',
-          label: 'Mô hình mạch IoT',
-          caption: 'Nguyên mẫu mạch ESP32 của dự án Hệ thống chiếu sáng thích nghi'
         }
       ]
     },
