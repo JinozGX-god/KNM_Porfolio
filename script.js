@@ -508,9 +508,24 @@
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
 
-  /* Quick Contact Form (Gmail Compose + Mailto Escape Iframe) */
+  /* Quick Contact Form & Smart Gmail Compose (Desktop Web vs Mobile App) */
   const quickContactForm = document.getElementById('quickContactForm');
-  const sendMailtoBtn = document.getElementById('sendMailtoBtn');
+  const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  const openEmailComposer = ({ to, subject, body }) => {
+    if (isMobileDevice) {
+      // Mobile Gmail app strips query params on mail.google.com links; mailto opens the Compose screen directly.
+      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+        body
+      )}`;
+      window.open(mailtoUrl, '_top');
+      return;
+    }
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      to
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  };
 
   const buildEmailPayload = () => {
     const name = document.getElementById('senderName')?.value.trim() || 'Khách truy cập';
@@ -530,25 +545,22 @@
     };
   };
 
+  document.querySelectorAll('[data-gmail-compose]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!isMobileDevice) return;
+      event.preventDefault();
+      openEmailComposer({
+        to: 'nguyenminanhhh5178@gmail.com',
+        subject: 'Lien he hop tac - Portfolio Nguyen Minh Anh',
+        body: ''
+      });
+    });
+  });
+
   if (quickContactForm) {
     quickContactForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const { to, subject, body } = buildEmailPayload();
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-        to
-      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  if (sendMailtoBtn) {
-    sendMailtoBtn.addEventListener('click', () => {
-      if (quickContactForm && !quickContactForm.reportValidity()) return;
-      const { to, subject, body } = buildEmailPayload();
-      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        body
-      )}`;
-      window.open(mailtoUrl, '_top');
+      openEmailComposer(buildEmailPayload());
     });
   }
 })();

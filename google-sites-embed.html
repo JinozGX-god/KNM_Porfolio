@@ -2209,6 +2209,7 @@ a {
                   href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
                   class="contact-value contact-link"
                   id="contactEmailLink"
+                  data-gmail-compose
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -2218,17 +2219,11 @@ a {
                   <a
                     href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
                     class="copy-email-btn mono-label"
+                    data-gmail-compose
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     Mở Gmail
-                  </a>
-                  <a
-                    href="mailto:nguyenminanhhh5178@gmail.com?subject=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
-                    class="copy-email-btn mono-label"
-                    target="_top"
-                  >
-                    App Mail
                   </a>
                   <button type="button" class="copy-email-btn mono-label" id="copyEmailBtn">
                     Sao chép
@@ -2237,29 +2232,23 @@ a {
               </article>
 
               <article class="contact-item">
-                <span class="mono-label contact-kicker">SỐ ĐIỆN THOẠI &amp; ZALO</span>
+                <span class="mono-label contact-kicker">ZALO</span>
                 <a
-                  href="tel:+84774929647"
+                  href="https://zalo.me/0774929647"
                   class="contact-value contact-link"
-                  target="_top"
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
                   0774 929 647
                 </a>
                 <div class="contact-mini-actions">
-                  <a
-                    href="tel:+84774929647"
-                    class="copy-email-btn mono-label"
-                    target="_top"
-                  >
-                    Gọi điện
-                  </a>
                   <a
                     href="https://zalo.me/0774929647"
                     class="copy-email-btn mono-label"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Nhắn / Gọi Zalo
+                    Nhắn Zalo
                   </a>
                   <button type="button" class="copy-email-btn mono-label" id="copyPhoneBtn" data-copy="0774929647">
                     Sao chép
@@ -2300,7 +2289,7 @@ a {
                 <span class="mono-label accent-label">SOẠN &amp; GỬI EMAIL NHANH</span>
                 <h3 class="cta-banner-title">LIÊN HỆ TRỰC TIẾP VỚI NGUYỄN MINH ANH</h3>
                 <p class="cta-banner-desc">
-                  Điền nhanh nội dung bên dưới rồi chọn gửi qua Gmail (hoặc ứng dụng Mail), hoặc gọi/nhắn Zalo &amp; Facebook ngay.
+                  Điền nhanh nội dung bên dưới rồi bấm Gửi qua Gmail Ngay, hoặc nhắn trực tiếp qua Zalo &amp; Facebook.
                 </p>
               </div>
 
@@ -2335,19 +2324,13 @@ a {
                   <button type="submit" class="btn btn-primary">
                     Gửi qua Gmail Ngay
                   </button>
-                  <button type="button" class="btn btn-outline" id="sendMailtoBtn">
-                    Gửi qua App Mail
-                  </button>
-                  <a href="tel:+84774929647" class="btn btn-outline" target="_top">
-                    Gọi 0774 929 647
-                  </a>
                   <a
                     href="https://zalo.me/0774929647"
                     class="btn btn-outline"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Zalo
+                    Nhắn Zalo
                   </a>
                   <a
                     href="https://www.facebook.com/minhanh10072007"
@@ -2950,9 +2933,24 @@ a {
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
 
-  /* Quick Contact Form (Gmail Compose + Mailto Escape Iframe) */
+  /* Quick Contact Form & Smart Gmail Compose (Desktop Web vs Mobile App) */
   const quickContactForm = document.getElementById('quickContactForm');
-  const sendMailtoBtn = document.getElementById('sendMailtoBtn');
+  const isMobileDevice = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  const openEmailComposer = ({ to, subject, body }) => {
+    if (isMobileDevice) {
+      // Mobile Gmail app strips query params on mail.google.com links; mailto opens the Compose screen directly.
+      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+        body
+      )}`;
+      window.open(mailtoUrl, '_top');
+      return;
+    }
+    const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+      to
+    )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+  };
 
   const buildEmailPayload = () => {
     const name = document.getElementById('senderName')?.value.trim() || 'Khách truy cập';
@@ -2972,25 +2970,22 @@ a {
     };
   };
 
+  document.querySelectorAll('[data-gmail-compose]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (!isMobileDevice) return;
+      event.preventDefault();
+      openEmailComposer({
+        to: 'nguyenminanhhh5178@gmail.com',
+        subject: 'Lien he hop tac - Portfolio Nguyen Minh Anh',
+        body: ''
+      });
+    });
+  });
+
   if (quickContactForm) {
     quickContactForm.addEventListener('submit', (event) => {
       event.preventDefault();
-      const { to, subject, body } = buildEmailPayload();
-      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
-        to
-      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  if (sendMailtoBtn) {
-    sendMailtoBtn.addEventListener('click', () => {
-      if (quickContactForm && !quickContactForm.reportValidity()) return;
-      const { to, subject, body } = buildEmailPayload();
-      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
-        body
-      )}`;
-      window.open(mailtoUrl, '_top');
+      openEmailComposer(buildEmailPayload());
     });
   }
 })();
