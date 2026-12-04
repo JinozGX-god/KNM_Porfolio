@@ -23,7 +23,7 @@ $js   = [System.IO.File]::ReadAllText((Join-Path $root "script.js"), [System.Tex
 $cleanBase = $BaseUrl.TrimEnd('/')
 
 $styleBlock = "<style>`n$css`n  </style>"
-$html = [regex]::Replace($html, '<link\s+rel="stylesheet"\s+href="styles\.css"\s*/?>', { param($m) $styleBlock })
+$html = [regex]::Replace($html, '<link\s+rel="stylesheet"\s+href="styles\.css(?:\?[^"]*)?"\s*/?>', { param($m) $styleBlock })
 
 if ($cleanBase) {
   $html = $html -replace 'src="assets/', "src=`"$cleanBase/assets/"
@@ -37,7 +37,7 @@ $assetBoot = if ($cleanBase) {
 }
 
 $scriptBlock = "$assetBoot  <script>`n$js`n  </script>"
-$html = [regex]::Replace($html, '<script\s+src="script\.js"\s*></script>', { param($m) $scriptBlock })
+$html = [regex]::Replace($html, '<script\s+src="script\.js(?:\?[^"]*)?"\s*></script>', { param($m) $scriptBlock })
 
 if ($html -notmatch '<style>' -or $html -notmatch 'PORTFOLIO_ASSET_BASE') {
   throw "Failed to inline styles.css or script.js into $OutFile"

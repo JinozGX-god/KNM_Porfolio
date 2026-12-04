@@ -508,7 +508,10 @@
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
   bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
 
-  /* Direct In-Page Email Submission via FormSubmit AJAX (works inside iframes & mobile) */
+  /* Direct In-Page Email Submission (Web3Forms optional + FormSubmit FormData fallback) */
+  const WEB3FORMS_ACCESS_KEY = '';
+  const FORMSUBMIT_ENDPOINT = 'https://formsubmit.co/ajax/nguyenminanhhh5178@gmail.com';
+
   const quickContactForm = document.getElementById('quickContactForm');
   const submitEmailBtn = document.getElementById('submitEmailBtn');
   const formStatus = document.getElementById('formStatus');
@@ -536,31 +539,48 @@
       formStatus.classList.remove('is-error');
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/nguyenminanhhh5178@gmail.com', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify({
-            name,
-            email,
-            message,
-            _subject: `[Portfolio Jinoz] Tin nhắn mới từ ${name}`,
-            _template: 'table',
-            _captcha: 'false'
-          })
-        });
+        let response;
+        if (WEB3FORMS_ACCESS_KEY) {
+          response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json'
+            },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              name,
+              email,
+              message,
+              subject: `[Portfolio Jinoz] Tin nhắn mới từ ${name}`
+            })
+          });
+        } else {
+          // Use FormData (CORS simple request, no OPTIONS preflight inside sandboxed iframes)
+          const formData = new FormData();
+          formData.append('name', name);
+          formData.append('email', email);
+          formData.append('message', message);
+          formData.append('_subject', `[Portfolio Jinoz] Tin nhắn mới từ ${name}`);
+          formData.append('_template', 'table');
+          formData.append('_captcha', 'false');
+
+          response = await fetch(FORMSUBMIT_ENDPOINT, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body: formData
+          });
+        }
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data.success === 'false' || data.success === false) {
-          const serverMsg = String(data.message || '');
+          const serverMsg = String(data.message || '').trim();
           if (serverMsg.toLowerCase().includes('activation')) {
             throw new Error(
-              'Form đang chờ kích hoạt: chủ sở hữu vui lòng mở email nguyenminanhhh5178@gmail.com và bấm nút "Activate Form" 1 lần duy nhất.'
+              'FormSubmit chưa kích hoạt cho tên miền này — vui lòng mở Gmail tìm email "Activate Form" mới nhất (kèm mã hash) hoặc dùng Web3Forms.'
             );
           }
-          throw new Error('send_failed');
+          throw new Error(serverMsg || 'send_failed');
         }
 
         formStatus.textContent =
