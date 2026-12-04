@@ -43,7 +43,7 @@ body {
 }
 
 main {
-  padding-top: 4.75rem;
+  padding-top: 4rem;
 }
 
 img {
@@ -173,26 +173,26 @@ a {
   color: #FFFFFF;
 }
 
-/* Floating Fixed Header */
+/* Floating Full-Width Fixed Header */
 .site-header {
   position: fixed;
-  top: 0.65rem;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - clamp(1rem, 3vw, 3rem));
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
   z-index: 80;
-  background-color: rgba(255, 255, 255, 0.9);
+  background-color: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 10px 28px rgba(17, 24, 39, 0.1);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.08);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 3.75rem;
+  min-height: 4rem;
   gap: 1.5rem;
 }
 
@@ -272,7 +272,7 @@ a {
   position: relative;
   padding-block: clamp(2.5rem, 4.2vw, 3.75rem);
   border-bottom: 1px solid var(--border-hairline);
-  scroll-margin-top: 5.25rem;
+  scroll-margin-top: 4.25rem;
 }
 
 .section-alt {
