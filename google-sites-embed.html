@@ -810,22 +810,28 @@ a {
    PAGE 4: EXPERIENCE & ACHIEVEMENTS
    ========================================================= */
 .exp-section {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(3rem, 5vw, 4.5rem);
   overflow: hidden;
 }
 
 .exp-columns-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.35rem, 2.5vw, 2.25rem);
 }
 
 .exp-col {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.25rem;
   background-color: var(--surface-card);
-  border: 1px solid var(--border-hairline);
-  padding: 1.25rem;
+  border: 1px solid var(--border-strong);
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
 }
 
 .media-trigger {
@@ -871,6 +877,10 @@ a {
 
 .ratio-16-10 {
   aspect-ratio: 16 / 10;
+}
+
+.ratio-4-3 {
+  aspect-ratio: 4 / 3;
 }
 
 .exp-content {
@@ -1316,7 +1326,8 @@ a {
 }
 
 @media (max-width: 1024px) {
-  .hero-section {
+  .hero-section,
+  .exp-section {
     min-height: auto;
   }
 
@@ -2044,7 +2055,7 @@ a {
               <svg class="brush-svg exp-brush" aria-hidden="true">
                 <use href="#brush-frame"></use>
               </svg>
-              <div class="media-box ratio-16-10">
+              <div class="media-box ratio-4-3">
                 <img
                   src="https://jinozgx-god.github.io/KNM_Porfolio/assets/award-hackathon-2026.jpg"
                   alt="Giải Ba AI Discovery Hackathon 2026 tại ĐH Lạc Hồng"
@@ -2073,7 +2084,7 @@ a {
               <svg class="brush-svg exp-brush" aria-hidden="true">
                 <use href="#brush-frame"></use>
               </svg>
-              <div class="media-box ratio-16-10">
+              <div class="media-box ratio-4-3">
                 <img
                   src="https://jinozgx-god.github.io/KNM_Porfolio/assets/exp-fullstack-lab.jpg"
                   alt="Không gian làm việc Full-stack Developer tại AI Smart Things Club"
@@ -2102,7 +2113,7 @@ a {
               <svg class="brush-svg exp-brush" aria-hidden="true">
                 <use href="#brush-frame"></use>
               </svg>
-              <div class="media-box ratio-16-10">
+              <div class="media-box ratio-4-3">
                 <img
                   src="https://jinozgx-god.github.io/KNM_Porfolio/assets/event-thcs-hungvuong.jpg"
                   alt="Trưng bày KHCN tại Lễ khai giảng Trường THCS Hùng Vương 05/09/2026"
@@ -2551,6 +2562,8 @@ a {
     });
   };
 
+  let lockScrollSpyUntil = 0;
+
   if (navToggle && primaryNav) {
     const closeNav = () => {
       primaryNav.classList.remove('is-open');
@@ -2564,6 +2577,7 @@ a {
 
     navLinks.forEach((link) => {
       link.addEventListener('click', () => {
+        lockScrollSpyUntil = Date.now() + 800;
         setActiveNav(link.dataset.navSection);
         closeNav();
       });
@@ -2571,20 +2585,43 @@ a {
   }
 
   /* Active Section Tracking while Scrolling */
-  const pageSections = document.querySelectorAll('section[data-page]');
-  if ('IntersectionObserver' in window && pageSections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveNav(entry.target.dataset.page);
-          }
+  const pageSections = Array.from(document.querySelectorAll('section[data-page]'));
+
+  const syncActiveNavOnScroll = () => {
+    if (!pageSections.length || Date.now() < lockScrollSpyUntil) return;
+
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      setActiveNav(pageSections[pageSections.length - 1].dataset.page);
+      return;
+    }
+
+    const triggerY = window.innerHeight * 0.28;
+    let currentId = pageSections[0].dataset.page;
+    for (const sec of pageSections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        currentId = sec.dataset.page;
+      }
+    }
+    setActiveNav(currentId);
+  };
+
+  let scrollTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          syncActiveNavOnScroll();
+          scrollTicking = false;
         });
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
-    );
-    pageSections.forEach((sec) => observer.observe(sec));
-  }
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
 
   /* Project Category Filter */
   const filterButtons = document.querySelectorAll('.filter-btn');

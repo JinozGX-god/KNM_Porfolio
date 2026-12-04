@@ -790,22 +790,28 @@ a {
    PAGE 4: EXPERIENCE & ACHIEVEMENTS
    ========================================================= */
 .exp-section {
+  min-height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: clamp(3rem, 5vw, 4.5rem);
   overflow: hidden;
 }
 
 .exp-columns-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.35rem, 2.5vw, 2.25rem);
 }
 
 .exp-col {
   display: flex;
   flex-direction: column;
-  gap: 1.15rem;
+  gap: 1.25rem;
   background-color: var(--surface-card);
-  border: 1px solid var(--border-hairline);
-  padding: 1.25rem;
+  border: 1px solid var(--border-strong);
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.04);
 }
 
 .media-trigger {
@@ -851,6 +857,10 @@ a {
 
 .ratio-16-10 {
   aspect-ratio: 16 / 10;
+}
+
+.ratio-4-3 {
+  aspect-ratio: 4 / 3;
 }
 
 .exp-content {
@@ -1296,7 +1306,8 @@ a {
 }
 
 @media (max-width: 1024px) {
-  .hero-section {
+  .hero-section,
+  .exp-section {
     min-height: auto;
   }
 

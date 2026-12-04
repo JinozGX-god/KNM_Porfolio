@@ -223,6 +223,8 @@
     });
   };
 
+  let lockScrollSpyUntil = 0;
+
   if (navToggle && primaryNav) {
     const closeNav = () => {
       primaryNav.classList.remove('is-open');
@@ -236,6 +238,7 @@
 
     navLinks.forEach((link) => {
       link.addEventListener('click', () => {
+        lockScrollSpyUntil = Date.now() + 800;
         setActiveNav(link.dataset.navSection);
         closeNav();
       });
@@ -243,20 +246,43 @@
   }
 
   /* Active Section Tracking while Scrolling */
-  const pageSections = document.querySelectorAll('section[data-page]');
-  if ('IntersectionObserver' in window && pageSections.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveNav(entry.target.dataset.page);
-          }
+  const pageSections = Array.from(document.querySelectorAll('section[data-page]'));
+
+  const syncActiveNavOnScroll = () => {
+    if (!pageSections.length || Date.now() < lockScrollSpyUntil) return;
+
+    const nearBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (nearBottom) {
+      setActiveNav(pageSections[pageSections.length - 1].dataset.page);
+      return;
+    }
+
+    const triggerY = window.innerHeight * 0.28;
+    let currentId = pageSections[0].dataset.page;
+    for (const sec of pageSections) {
+      const rect = sec.getBoundingClientRect();
+      if (rect.top <= triggerY) {
+        currentId = sec.dataset.page;
+      }
+    }
+    setActiveNav(currentId);
+  };
+
+  let scrollTicking = false;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        window.requestAnimationFrame(() => {
+          syncActiveNavOnScroll();
+          scrollTicking = false;
         });
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 }
-    );
-    pageSections.forEach((sec) => observer.observe(sec));
-  }
+        scrollTicking = true;
+      }
+    },
+    { passive: true }
+  );
 
   /* Project Category Filter */
   const filterButtons = document.querySelectorAll('.filter-btn');
