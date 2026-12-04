@@ -320,7 +320,7 @@ a {
 
 .hero-stage {
   position: relative;
-  min-height: calc(100vh - 8.5rem);
+  min-height: calc(100vh - 6.5rem);
   padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
