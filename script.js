@@ -554,16 +554,24 @@
 
         const data = await response.json().catch(() => ({}));
         if (!response.ok || data.success === 'false' || data.success === false) {
-          throw new Error(data.message || 'Send failed');
+          const serverMsg = String(data.message || '');
+          if (serverMsg.toLowerCase().includes('activation')) {
+            throw new Error(
+              'Form đang chờ kích hoạt: chủ sở hữu vui lòng mở email nguyenminanhhh5178@gmail.com và bấm nút "Activate Form" 1 lần duy nhất.'
+            );
+          }
+          throw new Error('send_failed');
         }
 
         formStatus.textContent =
           'Đã gửi email thành công tới nguyenminanhhh5178@gmail.com! Cảm ơn bạn đã liên hệ.';
         formStatus.hidden = false;
         quickContactForm.reset();
-      } catch {
+      } catch (err) {
         formStatus.textContent =
-          'Chưa gửi được lúc này — bạn vui lòng bấm Sao chép email (nguyenminanhhh5178@gmail.com) hoặc nhắn trực tiếp qua Zalo.';
+          err instanceof Error && err.message !== 'send_failed'
+            ? err.message
+            : 'Chưa gửi được lúc này — bạn vui lòng bấm Sao chép email (nguyenminanhhh5178@gmail.com) hoặc nhắn trực tiếp qua Zalo.';
         formStatus.classList.add('is-error');
         formStatus.hidden = false;
       } finally {
