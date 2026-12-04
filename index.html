@@ -736,7 +736,7 @@
               <article class="contact-item">
                 <span class="mono-label contact-kicker">EMAIL</span>
                 <a
-                  href="mailto:nguyenminanhhh5178@gmail.com"
+                  href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
                   class="contact-value contact-link"
                   id="contactEmailLink"
                   target="_blank"
@@ -744,22 +744,57 @@
                 >
                   nguyenminanhhh5178@gmail.com
                 </a>
-                <button type="button" class="copy-email-btn mono-label" id="copyEmailBtn">
-                  Sao chép email
-                </button>
+                <div class="contact-mini-actions">
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenminanhhh5178@gmail.com&amp;su=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
+                    class="copy-email-btn mono-label"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Mở Gmail
+                  </a>
+                  <a
+                    href="mailto:nguyenminanhhh5178@gmail.com?subject=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
+                    class="copy-email-btn mono-label"
+                    target="_top"
+                  >
+                    App Mail
+                  </a>
+                  <button type="button" class="copy-email-btn mono-label" id="copyEmailBtn">
+                    Sao chép
+                  </button>
+                </div>
               </article>
 
               <article class="contact-item">
-                <span class="mono-label contact-kicker">SỐ ĐIỆN THOẠI</span>
+                <span class="mono-label contact-kicker">SỐ ĐIỆN THOẠI &amp; ZALO</span>
                 <a
-                  href="tel:0774929647"
+                  href="tel:+84774929647"
                   class="contact-value contact-link"
+                  target="_top"
                 >
                   0774 929 647
                 </a>
-                <button type="button" class="copy-email-btn mono-label" id="copyPhoneBtn" data-copy="0774929647">
-                  Sao chép SĐT
-                </button>
+                <div class="contact-mini-actions">
+                  <a
+                    href="tel:+84774929647"
+                    class="copy-email-btn mono-label"
+                    target="_top"
+                  >
+                    Gọi điện
+                  </a>
+                  <a
+                    href="https://zalo.me/0774929647"
+                    class="copy-email-btn mono-label"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Nhắn / Gọi Zalo
+                  </a>
+                  <button type="button" class="copy-email-btn mono-label" id="copyPhoneBtn" data-copy="0774929647">
+                    Sao chép
+                  </button>
+                </div>
               </article>
 
               <article class="contact-item">
@@ -789,45 +824,71 @@
               </article>
             </div>
 
-            <!-- CTA RÕ RÀNG CUỐI TRANG -->
+            <!-- CTA & GỬI EMAIL TRỰC TIẾP CUỐI TRANG -->
             <div class="contact-cta-banner">
               <div class="cta-banner-copy">
-                <span class="mono-label accent-label">CALL TO ACTION</span>
-                <h3 class="cta-banner-title">BẠN ĐANG TÌM KIẾM DEVELOPER CHO DỰ ÁN AI HOẶC WEB?</h3>
+                <span class="mono-label accent-label">SOẠN &amp; GỬI EMAIL NHANH</span>
+                <h3 class="cta-banner-title">LIÊN HỆ TRỰC TIẾP VỚI NGUYỄN MINH ANH</h3>
                 <p class="cta-banner-desc">
-                  Hãy liên hệ trực tiếp qua Email, Số điện thoại hoặc Facebook để trao đổi về cơ hội
-                  thực tập, hợp tác phát triển sản phẩm hoặc dự án công nghệ tiếp theo.
+                  Điền nhanh nội dung bên dưới rồi chọn gửi qua Gmail (hoặc ứng dụng Mail), hoặc gọi/nhắn Zalo &amp; Facebook ngay.
                 </p>
               </div>
-              <div class="hero-actions">
-                <a
-                  href="mailto:nguyenminanhhh5178@gmail.com?subject=Lien%20he%20hop%20tac%20-%20Portfolio%20Nguyen%20Minh%20Anh"
-                  class="btn btn-primary"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Gửi Email Hợp Tác Ngay
-                </a>
-                <a href="tel:0774929647" class="btn btn-outline">
-                  Gọi 0774 929 647
-                </a>
-                <a
-                  href="https://www.facebook.com/minhanh10072007"
-                  class="btn btn-outline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Nhắn Facebook
-                </a>
-                <a
-                  href="https://github.com/JinozGX-god"
-                  class="btn btn-outline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Xem GitHub
-                </a>
-              </div>
+
+              <form class="quick-contact-form" id="quickContactForm">
+                <div class="quick-form-row">
+                  <input
+                    type="text"
+                    id="senderName"
+                    class="quick-input"
+                    placeholder="Tên của bạn / Công ty"
+                    aria-label="Tên của bạn hoặc công ty"
+                    required
+                  />
+                  <input
+                    type="text"
+                    id="senderInfo"
+                    class="quick-input"
+                    placeholder="Email hoặc SĐT phản hồi"
+                    aria-label="Email hoặc số điện thoại phản hồi"
+                    required
+                  />
+                </div>
+                <textarea
+                  id="senderMessage"
+                  class="quick-input quick-textarea"
+                  rows="2"
+                  placeholder="Nội dung trao đổi (thực tập, hợp tác dự án AI / Web...)"
+                  aria-label="Nội dung trao đổi"
+                  required
+                ></textarea>
+                <div class="hero-actions">
+                  <button type="submit" class="btn btn-primary">
+                    Gửi qua Gmail Ngay
+                  </button>
+                  <button type="button" class="btn btn-outline" id="sendMailtoBtn">
+                    Gửi qua App Mail
+                  </button>
+                  <a href="tel:+84774929647" class="btn btn-outline" target="_top">
+                    Gọi 0774 929 647
+                  </a>
+                  <a
+                    href="https://zalo.me/0774929647"
+                    class="btn btn-outline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Zalo
+                  </a>
+                  <a
+                    href="https://www.facebook.com/minhanh10072007"
+                    class="btn btn-outline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Facebook
+                  </a>
+                </div>
+              </form>
             </div>
           </div>
         </div>

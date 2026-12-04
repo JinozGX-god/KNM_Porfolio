@@ -503,8 +503,52 @@
   bindCopyButton(
     document.getElementById('copyEmailBtn'),
     contactEmailLink ? contactEmailLink.textContent.trim() : 'nguyenminanhhh5178@gmail.com',
-    'Sao chép email'
+    'Sao chép'
   );
   const copyPhoneBtn = document.getElementById('copyPhoneBtn');
-  bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép SĐT');
+  bindCopyButton(copyPhoneBtn, copyPhoneBtn?.dataset.copy || '0774929647', 'Sao chép');
+
+  /* Quick Contact Form (Gmail Compose + Mailto Escape Iframe) */
+  const quickContactForm = document.getElementById('quickContactForm');
+  const sendMailtoBtn = document.getElementById('sendMailtoBtn');
+
+  const buildEmailPayload = () => {
+    const name = document.getElementById('senderName')?.value.trim() || 'Khách truy cập';
+    const info = document.getElementById('senderInfo')?.value.trim() || '';
+    const msg = document.getElementById('senderMessage')?.value.trim() || '';
+    const subject = `[Portfolio Jinoz] Liên hệ từ ${name}`;
+    const bodyLines = [
+      `Người gửi: ${name}`,
+      info ? `Thông tin phản hồi: ${info}` : '',
+      '',
+      msg
+    ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
+    return {
+      to: 'nguyenminanhhh5178@gmail.com',
+      subject,
+      body: bodyLines.join('\n')
+    };
+  };
+
+  if (quickContactForm) {
+    quickContactForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const { to, subject, body } = buildEmailPayload();
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        to
+      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(gmailUrl, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  if (sendMailtoBtn) {
+    sendMailtoBtn.addEventListener('click', () => {
+      if (quickContactForm && !quickContactForm.reportValidity()) return;
+      const { to, subject, body } = buildEmailPayload();
+      const mailtoUrl = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+        body
+      )}`;
+      window.open(mailtoUrl, '_top');
+    });
+  }
 })();

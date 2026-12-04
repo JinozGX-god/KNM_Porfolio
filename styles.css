@@ -1059,10 +1059,17 @@ a {
   color: var(--muted);
 }
 
+.contact-mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
 .copy-email-btn {
-  align-self: flex-start;
-  margin-top: 0.2rem;
-  padding: 0.25rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.6rem;
   border: 1px solid var(--border-hairline);
   background-color: var(--bg-main);
   color: var(--ink);
@@ -1097,6 +1104,40 @@ a {
   margin: 0;
   font-size: 0.94rem;
   color: var(--muted);
+}
+
+.quick-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.quick-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.quick-input {
+  width: 100%;
+  padding: 0.68rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: var(--ink);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-strong);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.quick-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background-color: var(--surface-card);
+}
+
+.quick-textarea {
+  resize: vertical;
+  min-height: 4.5rem;
 }
 
 /* FOOTER */
@@ -1393,7 +1434,8 @@ a {
   .skills-visual-grid,
   .projects-grid-clean,
   .exp-columns-3,
-  .contact-grid-2x2 {
+  .contact-grid-2x2,
+  .quick-form-row {
     grid-template-columns: 1fr;
   }
 }
